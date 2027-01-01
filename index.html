@@ -1,18 +1,46 @@
-```html
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HomeStaff — Attendance, Advances & Payroll</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Hide scrollbar for horizontal chips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
 <body class="bg-slate-50 text-slate-800 min-h-screen pb-24 selection:bg-indigo-100">
 
   <!-- ==================== GOOGLE SIGN-IN LOCK SCREEN ==================== -->
   <div id="auth-lock-screen" class="fixed inset-0 z-50 bg-slate-50 flex flex-col items-center justify-center p-6">
     <div class="w-full max-w-sm bg-white rounded-3xl p-7 border border-slate-200 shadow-xl text-center">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-xl shadow-md mb-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-2xl shadow-md mb-4">
         HS
       </div>
-      <h1 class="text-xl font-extrabold text-slate-900">HomeStaff</h1>
-      <p class="text-xs text-slate-500 mt-1 mb-6">Attendance, Advances & Payroll for Maid, Cook & Nanny</p>
+      <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">HomeStaff</h1>
+      <p class="text-xs text-slate-500 mt-1.5 mb-6 leading-relaxed">
+        Attendance, Advances & Payroll for Maid, Cook & Nanny
+      </p>
 
       <button id="google-signin-btn" onclick="signInWithGoogle()" class="w-full flex items-center justify-center gap-3 py-3.5 px-4 rounded-2xl bg-white hover:bg-slate-50 active:scale-[0.98] border border-slate-300 shadow-sm text-sm font-bold text-slate-800 transition">
-        <svg class="w-5 h-5" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
           <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
           <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
           <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
@@ -23,15 +51,17 @@
 
       <div id="auth-error-box" class="hidden mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-left text-xs text-rose-700 leading-relaxed"></div>
 
-      <p class="text-[11px] text-slate-400 mt-5">Protected by Firebase Authentication</p>
+      <p class="text-[11px] text-slate-400 mt-6">Protected by Firebase Authentication</p>
     </div>
   </div>
 
-  <!-- ==================== ACCESS DENIED SCREEN ==================== -->
+  <!-- ==================== ACCESS DENIED SCREEN (Hidden by default) ==================== -->
   <div id="access-denied-screen" class="fixed inset-0 z-50 hidden bg-slate-50 flex flex-col items-center justify-center p-6">
     <div class="w-full max-w-sm bg-white rounded-3xl p-7 border border-rose-200 shadow-xl text-center">
       <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
       </div>
       <h2 class="text-lg font-extrabold text-slate-900">Access Denied</h2>
       <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
@@ -45,7 +75,292 @@
   </div>
 
   <!-- ==================== STICKY TOP HEADER ==================== -->
-<!-- ... existing code ... -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <!-- Brand & Sync Status -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+          HS
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm font-extrabold text-slate-900 leading-tight truncate">HomeStaff</h1>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="sync-label" class="text-[11px] font-semibold text-slate-500">Connecting...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active User Toggle + Quick Advance Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="active-user-btn" onclick="toggleActiveUser()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-xs font-bold text-slate-700 border border-slate-200 transition">
+          Husband
+        </button>
+        <button onclick="openAdvanceModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-xs font-bold text-white shadow-sm transition">
+          + Advance
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
+
+    <!-- ==================== TAB 1: TODAY ==================== -->
+    <section id="tab-today" class="space-y-4">
+      <!-- Date Selector Bar -->
+      <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between gap-2">
+        <button onclick="shiftSelectedDate(-1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 transition" aria-label="Previous day">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <div class="flex-1 text-center">
+          <input type="date" id="today-date-input" onchange="onDatePickerChange(this.value)" class="text-sm font-extrabold text-slate-900 bg-transparent text-center focus:outline-none cursor-pointer" />
+          <p id="today-day-subtitle" class="text-[11px] font-semibold text-slate-500 mt-0.5">—</p>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="jumpToToday()" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold transition">
+            Today
+          </button>
+          <button onclick="shiftSelectedDate(1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 transition" aria-label="Next day">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sunday Banner (shown only on Sundays) -->
+      <div id="sunday-banner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center">
+        <p class="text-sm font-extrabold text-amber-800">Sunday — Weekly Off</p>
+        <p class="text-xs text-amber-700 mt-1">All staff have Sunday off by default. No attendance deductions apply.</p>
+      </div>
+
+      <!-- Staff Cards Container -->
+      <div id="today-staff-cards" class="space-y-3.5">
+        <!-- MAID CARD -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <h2 class="text-sm font-extrabold text-slate-900">Maid</h2>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">Mon–Sat • Auto-Present</p>
+            </div>
+            <span id="maid-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Present</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button id="maid-btn-present" onclick="setMaidStatus('present')" class="py-2.5 rounded-xl text-xs font-bold border transition">Present</button>
+            <button id="maid-btn-half" onclick="setMaidStatus('half')" class="py-2.5 rounded-xl text-xs font-bold border transition">Half-Day</button>
+            <button id="maid-btn-absent" onclick="setMaidStatus('absent')" class="py-2.5 rounded-xl text-xs font-bold border transition">Absent</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input id="maid-remark" type="text" placeholder="Add remark (e.g., sick leave, came late)..." onchange="setStaffRemark('maid', this.value)" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <p id="maid-updated-by" class="text-[10px] text-slate-400 text-right hidden"></p>
+        </div>
+
+        <!-- COOK CARD -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <h2 class="text-sm font-extrabold text-slate-900">Cook</h2>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">Mon–Sat • 3 Visits/Day</p>
+            </div>
+            <span id="cook-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">3 / 3 Visits</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button id="cook-btn-morning" onclick="toggleCookVisit('morning')" class="py-2.5 rounded-xl text-xs font-bold border transition">Morning</button>
+            <button id="cook-btn-afternoon" onclick="toggleCookVisit('afternoon')" class="py-2.5 rounded-xl text-xs font-bold border transition">Afternoon</button>
+            <button id="cook-btn-evening" onclick="toggleCookVisit('evening')" class="py-2.5 rounded-xl text-xs font-bold border transition">Evening</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input id="cook-remark" type="text" placeholder="Add remark (e.g., skipped dinner)..." onchange="setStaffRemark('cook', this.value)" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <p id="cook-updated-by" class="text-[10px] text-slate-400 text-right hidden"></p>
+        </div>
+
+        <!-- NANNY CARD -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                <h2 class="text-sm font-extrabold text-slate-900">Nanny</h2>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">Mon–Sat • Hourly (Default 9 hrs)</p>
+            </div>
+            <span id="nanny-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">9.0 hrs</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 items-end">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">In Time</label>
+              <input id="nanny-in-time" type="time" onchange="updateNannyTime()" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">Out Time</label>
+              <input id="nanny-out-time" type="time" onchange="updateNannyTime()" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <button id="nanny-absent-btn" onclick="toggleNannyAbsent()" class="py-2 rounded-xl text-xs font-bold border transition h-[34px]">
+              Absent
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input id="nanny-remark" type="text" placeholder="Add remark (e.g., stayed 1 hr extra)..." onchange="setStaffRemark('nanny', this.value)" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <p id="nanny-updated-by" class="text-[10px] text-slate-400 text-right hidden"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CALENDAR ==================== -->
+    <section id="tab-calendar" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-4">
+        <!-- Month Switcher -->
+        <div class="flex items-center justify-between">
+          <button onclick="shiftCalendarMonth(-1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <h2 id="calendar-month-title" class="text-sm font-extrabold text-slate-900">—</h2>
+          <button onclick="shiftCalendarMonth(1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center justify-center gap-3 text-[10px] font-semibold text-slate-500">
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>All Present</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Partial/Edited</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Absent</span>
+          <span class="flex items-center gap-1"><span class="px-1 rounded bg-indigo-100 text-indigo-700 font-extrabold">₹</span>Advance</span>
+        </div>
+
+        <!-- Day Headers -->
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400 uppercase">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ADVANCES ==================== -->
+    <section id="tab-advances" class="hidden space-y-4">
+      <!-- Month Switcher -->
+      <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between">
+        <button onclick="shiftCalendarMonth(-1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <h2 id="advances-month-title" class="text-sm font-extrabold text-slate-900">—</h2>
+        <button onclick="shiftCalendarMonth(1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Monthly Summary Chips -->
+      <div id="advances-summary-chips" class="grid grid-cols-3 gap-2"></div>
+
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="setAdvanceFilter('all')" id="adv-filter-all" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition shrink-0">All</button>
+        <button onclick="setAdvanceFilter('maid')" id="adv-filter-maid" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition shrink-0">Maid</button>
+        <button onclick="setAdvanceFilter('cook')" id="adv-filter-cook" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition shrink-0">Cook</button>
+        <button onclick="setAdvanceFilter('nanny')" id="adv-filter-nanny" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition shrink-0">Nanny</button>
+      </div>
+
+      <!-- Advances List -->
+      <div id="advances-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB 4: PAYROLL ==================== -->
+    <section id="tab-payroll" class="hidden space-y-4">
+      <!-- Month Switcher -->
+      <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between">
+        <button onclick="shiftCalendarMonth(-1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <h2 id="payroll-month-title" class="text-sm font-extrabold text-slate-900">—</h2>
+        <button onclick="shiftCalendarMonth(1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Payroll Cards Container -->
+      <div id="payroll-cards" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 5: SETTINGS ==================== -->
+    <section id="tab-settings" class="hidden space-y-4">
+      <!-- Household Sync Code -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+        <h2 class="text-sm font-extrabold text-slate-900">Household Sync</h2>
+        <p class="text-xs text-slate-500">Use the exact same Household Code on both Husband and Wife phones to sync live.</p>
+        <div class="flex gap-2">
+          <input id="setting-household-code" type="text" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button onclick="saveHouseholdCode()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+            Save & Sync
+          </button>
+        </div>
+      </div>
+
+      <!-- Display Names -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+        <h2 class="text-sm font-extrabold text-slate-900">Display Names</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Person 1</label>
+            <input id="setting-husband-name" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Person 2</label>
+            <input id="setting-wife-name" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Staff Rates & Rules -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+        <h2 class="text-sm font-extrabold text-slate-900">Salaries, Rates & Rules</h2>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Maid Base (₹/mo)</label>
+            <input id="setting-maid-base" type="number" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Maid Paid Sick Days</label>
+            <input id="setting-maid-sick" type="number" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Cook Base (₹/mo)</label>
+            <input id="setting-cook-base" type="number" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Cook Paid Sick Visits</label>
+            <input id="setting-cook-sick" type="number" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Nanny Rate (₹/hr)</label>
+            <input id="setting-nanny-rate" type="number" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Nanny Budget Cap (₹)</label>
+            <input id="setting-nanny-cap" type="number" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+          </div>
+        </div>
+
         <button onclick="saveRulesSettings()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm transition">
           Save Rules
         </button>
@@ -65,14 +380,108 @@
     </section>
 
   </main>
-<!-- ... existing code ... -->
-  <!-- ==================== FIREBASE v10 & APP LOGIC ==================== -->
+
+  <!-- ==================== ADD ADVANCE MODAL ==================== -->
+  <div id="advance-modal" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900">Log Advance Payment</h3>
+        <button onclick="closeAdvanceModal()" class="p-1.5 rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Staff</label>
+          <select id="adv-staff" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+            <option value="maid">Maid</option>
+            <option value="cook">Cook</option>
+            <option value="nanny">Nanny</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Amount (₹)</label>
+          <input id="adv-amount" type="number" placeholder="500" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Date</label>
+          <input id="adv-date" type="date" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Mode</label>
+          <select id="adv-mode" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+            <option value="UPI">UPI</option>
+            <option value="Cash">Cash</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-bold text-slate-500 mb-1">Paid By</label>
+        <select id="adv-paid-by" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold"></select>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-bold text-slate-500 mb-1">Remark (Optional)</label>
+        <input id="adv-remark" type="text" placeholder="e.g., Festival advance, medical..." class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+      </div>
+
+      <button onclick="saveAdvance()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm transition">
+        Save Advance
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-lg whitespace-nowrap"></div>
+
+  <!-- ==================== 5-TAB MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-2">
+    <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
+      <button onclick="switchTab('today')" id="nav-today" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-indigo-600 bg-indigo-50 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Today</span>
+      </button>
+      <button onclick="switchTab('calendar')" id="nav-calendar" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Calendar</span>
+      </button>
+      <button onclick="switchTab('advances')" id="nav-advances" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Advances</span>
+      </button>
+      <button onclick="switchTab('payroll')" id="nav-payroll" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Payroll</span>
+      </button>
+      <button onclick="switchTab('settings')" id="nav-settings" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== FIREBASE v10 & APPLICATION LOGIC ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // User's exact Firebase configuration
+    // Exact Firebase configuration
     const firebaseConfig = {
       apiKey: "AIzaSyBfixTu-Gdiz0bEp0_f6DEX9hX6EKxRbK4",
       authDomain: "homestaff-a210a.firebaseapp.com",
@@ -82,22 +491,176 @@
       appId: "1:389800398261:web:1baab8b306578d2bcfddfc"
     };
 
-    // Initialize Firebase, Auth & Firestore
-    let db = null;
-    let auth = null;
-    let googleProvider = null;
-    try {
-      const app = initializeApp(firebaseConfig);
-      auth = getAuth(app);
-      googleProvider = new GoogleAuthProvider();
-      db = getFirestore(app);
-    } catch (e) {
-      console.error("Firebase init failed:", e);
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+    const db = getFirestore(app);
+
+    // -------------------- DEFAULT SETTINGS & STATE --------------------
+    const DEFAULT_SETTINGS = {
+      husbandName: "Husband",
+      wifeName: "Wife",
+      maidBase: 3500,
+      maidSickDays: 1,
+      cookBase: 9000,
+      cookSickVisits: 3,
+      nannyRate: 150,
+      nannyBudgetCap: 35000
+    };
+
+    function getTodayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
     }
 
+    const state = {
+      householdCode: localStorage.getItem('homestaff_code') || 'fst3475dh6gd',
+      activeUserRole: localStorage.getItem('homestaff_role') || 'husband', // 'husband' | 'wife'
+      currentTab: 'today',
+      selectedDate: getTodayISO(),
+      viewMonth: getTodayISO().slice(0, 7), // YYYY-MM
+      advanceFilter: 'all',
+      household: {
+        settings: { ...DEFAULT_SETTINGS },
+        months: {}
+      }
+    };
+
     let unsubscribeHousehold = null;
-// ... existing code ...
-    // -------------------- FIRESTORE REAL-TIME SYNC --------------------
+    let toastTimer = null;
+
+    // -------------------- UTILITY HELPERS --------------------
+    function formatINR(num) {
+      return '₹' + Math.round(num || 0).toLocaleString('en-IN');
+    }
+
+    function getActiveUserName() {
+      return state.activeUserRole === 'husband'
+        ? (state.household.settings.husbandName || 'Husband')
+        : (state.household.settings.wifeName || 'Wife');
+    }
+
+    function parseDateParts(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return { y, m, d, dateObj: new Date(y, m - 1, d) };
+    }
+
+    function isSunday(iso) {
+      return parseDateParts(iso).dateObj.getDay() === 0;
+    }
+
+    function getMonthDays(ym) {
+      const [y, m] = ym.split('-').map(Number);
+      const count = new Date(y, m, 0).getDate();
+      const days = [];
+      for (let d = 1; d <= count; d++) {
+        days.push(`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
+      }
+      return days;
+    }
+
+    function getMonthLabel(ym) {
+      const [y, m] = ym.split('-').map(Number);
+      return new Date(y, m - 1, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+    }
+
+    function calcHours(inTime, outTime) {
+      if (!inTime || !outTime) return 0;
+      const [ih, im] = inTime.split(':').map(Number);
+      const [oh, om] = outTime.split(':').map(Number);
+      const diff = (oh * 60 + om) - (ih * 60 + im);
+      return diff > 0 ? +(diff / 60).toFixed(2) : 0;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function setSyncStatus(status) {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      if (status === 'synced') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        label.textContent = 'Synced';
+      } else if (status === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        label.textContent = 'Syncing...';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        label.textContent = 'Offline';
+      }
+    }
+
+    function ensureMonthData(ym) {
+      if (!state.household.months[ym]) {
+        state.household.months[ym] = {
+          attendance: {},
+          advances: [],
+          settled: { maid: false, cook: false, nanny: false }
+        };
+      }
+      const md = state.household.months[ym];
+      if (!md.attendance) md.attendance = {};
+      if (!md.advances) md.advances = [];
+      if (!md.settled) md.settled = { maid: false, cook: false, nanny: false };
+      return md;
+    }
+
+    function getDayRecord(iso) {
+      const ym = iso.slice(0, 7);
+      const md = state.household.months[ym];
+      const saved = md?.attendance?.[iso] || {};
+      return {
+        maid: {
+          status: saved.maid?.status || 'present',
+          remark: saved.maid?.remark || '',
+          by: saved.maid?.by || ''
+        },
+        cook: {
+          morning: saved.cook?.morning !== undefined ? saved.cook.morning : true,
+          afternoon: saved.cook?.afternoon !== undefined ? saved.cook.afternoon : true,
+          evening: saved.cook?.evening !== undefined ? saved.cook.evening : true,
+          remark: saved.cook?.remark || '',
+          by: saved.cook?.by || ''
+        },
+        nanny: {
+          absent: !!saved.nanny?.absent,
+          inTime: saved.nanny?.inTime || '09:00',
+          outTime: saved.nanny?.outTime || '18:00',
+          remark: saved.nanny?.remark || '',
+          by: saved.nanny?.by || ''
+        }
+      };
+    }
+
+    // -------------------- LOCAL CACHE + FIRESTORE SYNC --------------------
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(`homestaff_data_${state.householdCode}`, JSON.stringify(state.household));
+      } catch (e) { /* ignore quota errors */ }
+    }
+
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(`homestaff_data_${state.householdCode}`);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.household = {
+            settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
+            months: parsed.months || {}
+          };
+        }
+      } catch (e) { /* ignore parse errors */ }
+    }
+
     function showAccessDenied(email) {
       document.getElementById('denied-email').textContent = email || 'This account';
       document.getElementById('access-denied-screen').classList.remove('hidden');
@@ -105,13 +668,13 @@
     }
 
     function connectFirestore() {
-      if (!auth || !auth.currentUser) return;
+      if (!auth.currentUser) return;
       document.getElementById('access-denied-screen').classList.add('hidden');
-      loadFromLocalCache();
-      syncSettingsInputs();
+      loadLocalCache();
+      syncSettingsUI();
       renderAll();
 
-      if (!db || !navigator.onLine) {
+      if (!navigator.onLine) {
         setSyncStatus('offline');
         return;
       }
@@ -119,8 +682,8 @@
       setSyncStatus('syncing');
       if (unsubscribeHousehold) unsubscribeHousehold();
 
-      const householdRef = doc(db, 'households', state.householdCode);
-      unsubscribeHousehold = onSnapshot(householdRef, (snap) => {
+      const ref = doc(db, 'households', state.householdCode);
+      unsubscribeHousehold = onSnapshot(ref, (snap) => {
         document.getElementById('access-denied-screen').classList.add('hidden');
         if (snap.exists()) {
           const data = snap.data();
@@ -128,8 +691,8 @@
             settings: { ...DEFAULT_SETTINGS, ...(data.settings || {}) },
             months: data.months || {}
           };
-          saveToLocalCache();
-          syncSettingsInputs();
+          saveLocalCache();
+          syncSettingsUI();
           renderAll();
         }
         setSyncStatus('synced');
@@ -144,16 +707,16 @@
     }
 
     async function persistHousehold() {
-      saveToLocalCache();
+      saveLocalCache();
       renderAll();
-      if (!db || !auth?.currentUser || !navigator.onLine) {
+      if (!auth.currentUser || !navigator.onLine) {
         setSyncStatus('offline');
         return;
       }
       setSyncStatus('syncing');
       try {
-        const householdRef = doc(db, 'households', state.householdCode);
-        await setDoc(householdRef, {
+        const ref = doc(db, 'households', state.householdCode);
+        await setDoc(ref, {
           settings: state.household.settings,
           months: state.household.months,
           updatedAt: Date.now()
@@ -178,10 +741,6 @@
     }
 
     window.signInWithGoogle = async function() {
-      if (!auth || !googleProvider) {
-        showAuthError('Firebase Auth is not initialized.');
-        return;
-      }
       const btn = document.getElementById('google-signin-btn');
       const label = document.getElementById('google-signin-text');
       document.getElementById('auth-error-box').classList.add('hidden');
@@ -201,7 +760,7 @@
             showAuthError(redirErr.message || 'Sign-in redirect failed.');
           }
         } else if (err.code === 'auth/unauthorized-domain') {
-          showAuthError(`Domain "${window.location.hostname}" is not authorized. Add it in Firebase Console → Authentication → Settings → Authorized domains.`);
+          showAuthError(`Domain "${window.location.hostname}" is not authorized in Firebase Console → Authentication → Settings → Authorized domains.`);
         } else if (err.code !== 'auth/popup-closed-by-user') {
           showAuthError(err.message || 'Could not sign in with Google.');
         }
@@ -212,7 +771,6 @@
     };
 
     window.signOutUser = async function() {
-      if (!auth) return;
       if (unsubscribeHousehold) {
         unsubscribeHousehold();
         unsubscribeHousehold = null;
@@ -223,18 +781,668 @@
       showToast('Signed out');
     };
 
+    // -------------------- NAVIGATION & HEADER ACTIONS --------------------
+    window.switchTab = function(tab) {
+      state.currentTab = tab;
+      ['today', 'calendar', 'advances', 'payroll', 'settings'].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          navBtn.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl text-indigo-600 bg-indigo-50 transition';
+        } else {
+          navBtn.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 transition';
+        }
+      });
+      renderAll();
+    };
+
+    window.toggleActiveUser = function() {
+      state.activeUserRole = state.activeUserRole === 'husband' ? 'wife' : 'husband';
+      localStorage.setItem('homestaff_role', state.activeUserRole);
+      renderHeader();
+      showToast(`Active user: ${getActiveUserName()}`);
+    };
+
+    function renderHeader() {
+      document.getElementById('active-user-btn').textContent = getActiveUserName();
+    }
+
+    // -------------------- TAB 1: TODAY ACTIONS & RENDER --------------------
+    window.shiftSelectedDate = function(delta) {
+      const { dateObj } = parseDateParts(state.selectedDate);
+      dateObj.setDate(dateObj.getDate() + delta);
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      state.selectedDate = `${y}-${m}-${d}`;
+      state.viewMonth = state.selectedDate.slice(0, 7);
+      renderAll();
+    };
+
+    window.onDatePickerChange = function(val) {
+      if (!val) return;
+      state.selectedDate = val;
+      state.viewMonth = val.slice(0, 7);
+      renderAll();
+    };
+
+    window.jumpToToday = function() {
+      state.selectedDate = getTodayISO();
+      state.viewMonth = state.selectedDate.slice(0, 7);
+      renderAll();
+    };
+
+    function updateAttendanceField(staff, patch) {
+      const iso = state.selectedDate;
+      const ym = iso.slice(0, 7);
+      const md = ensureMonthData(ym);
+      if (!md.attendance[iso]) md.attendance[iso] = {};
+      const current = getDayRecord(iso)[staff];
+      md.attendance[iso][staff] = {
+        ...current,
+        ...patch,
+        by: getActiveUserName()
+      };
+      persistHousehold();
+    }
+
+    window.setMaidStatus = function(status) {
+      updateAttendanceField('maid', { status });
+    };
+
+    window.toggleCookVisit = function(slot) {
+      const current = getDayRecord(state.selectedDate).cook;
+      updateAttendanceField('cook', { [slot]: !current[slot] });
+    };
+
+    window.updateNannyTime = function() {
+      const inTime = document.getElementById('nanny-in-time').value || '09:00';
+      const outTime = document.getElementById('nanny-out-time').value || '18:00';
+      updateAttendanceField('nanny', { inTime, outTime, absent: false });
+    };
+
+    window.toggleNannyAbsent = function() {
+      const current = getDayRecord(state.selectedDate).nanny;
+      updateAttendanceField('nanny', { absent: !current.absent });
+    };
+
+    window.setStaffRemark = function(staff, val) {
+      updateAttendanceField(staff, { remark: val.trim() });
+      showToast('Remark saved');
+    };
+
+    function renderToday() {
+      const iso = state.selectedDate;
+      const { dateObj } = parseDateParts(iso);
+      document.getElementById('today-date-input').value = iso;
+      document.getElementById('today-day-subtitle').textContent = dateObj.toLocaleDateString('en-IN', {
+        weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
+      });
+
+      const sunday = isSunday(iso);
+      document.getElementById('sunday-banner').classList.toggle('hidden', !sunday);
+      document.getElementById('today-staff-cards').classList.toggle('hidden', sunday);
+      if (sunday) return;
+
+      const rec = getDayRecord(iso);
+
+      // Maid UI
+      const maidBadge = document.getElementById('maid-status-badge');
+      if (rec.maid.status === 'present') {
+        maidBadge.textContent = 'Present';
+        maidBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else if (rec.maid.status === 'half') {
+        maidBadge.textContent = 'Half-Day';
+        maidBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200';
+      } else {
+        maidBadge.textContent = 'Absent';
+        maidBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200';
+      }
+
+      ['present', 'half', 'absent'].forEach((s) => {
+        const btn = document.getElementById(`maid-btn-${s}`);
+        const active = rec.maid.status === s;
+        if (active && s === 'present') btn.className = 'py-2.5 rounded-xl text-xs font-bold border bg-emerald-600 text-white border-emerald-600 shadow-sm';
+        else if (active && s === 'half') btn.className = 'py-2.5 rounded-xl text-xs font-bold border bg-amber-500 text-white border-amber-500 shadow-sm';
+        else if (active && s === 'absent') btn.className = 'py-2.5 rounded-xl text-xs font-bold border bg-rose-600 text-white border-rose-600 shadow-sm';
+        else btn.className = 'py-2.5 rounded-xl text-xs font-bold border bg-slate-50 text-slate-600 border-slate-200';
+      });
+      document.getElementById('maid-remark').value = rec.maid.remark;
+      const maidBy = document.getElementById('maid-updated-by');
+      maidBy.textContent = rec.maid.by ? `Updated by ${rec.maid.by}` : '';
+      maidBy.classList.toggle('hidden', !rec.maid.by);
+
+      // Cook UI
+      const visitsCount = (rec.cook.morning ? 1 : 0) + (rec.cook.afternoon ? 1 : 0) + (rec.cook.evening ? 1 : 0);
+      const cookBadge = document.getElementById('cook-status-badge');
+      cookBadge.textContent = `${visitsCount} / 3 Visits`;
+      if (visitsCount === 3) cookBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      else if (visitsCount === 0) cookBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200';
+      else cookBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200';
+
+      ['morning', 'afternoon', 'evening'].forEach((slot) => {
+        const btn = document.getElementById(`cook-btn-${slot}`);
+        const on = rec.cook[slot];
+        btn.className = on
+          ? 'py-2.5 rounded-xl text-xs font-bold border bg-emerald-600 text-white border-emerald-600 shadow-sm'
+          : 'py-2.5 rounded-xl text-xs font-bold border bg-rose-50 text-rose-600 border-rose-200 line-through';
+      });
+      document.getElementById('cook-remark').value = rec.cook.remark;
+      const cookBy = document.getElementById('cook-updated-by');
+      cookBy.textContent = rec.cook.by ? `Updated by ${rec.cook.by}` : '';
+      cookBy.classList.toggle('hidden', !rec.cook.by);
+
+      // Nanny UI
+      const hrs = rec.nanny.absent ? 0 : calcHours(rec.nanny.inTime, rec.nanny.outTime);
+      const nannyBadge = document.getElementById('nanny-status-badge');
+      if (rec.nanny.absent) {
+        nannyBadge.textContent = 'Absent (0 hrs)';
+        nannyBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200';
+      } else {
+        nannyBadge.textContent = `${hrs.toFixed(1)} hrs`;
+        nannyBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200';
+      }
+
+      document.getElementById('nanny-in-time').value = rec.nanny.inTime;
+      document.getElementById('nanny-out-time').value = rec.nanny.outTime;
+      const nannyAbsBtn = document.getElementById('nanny-absent-btn');
+      nannyAbsBtn.className = rec.nanny.absent
+        ? 'py-2 rounded-xl text-xs font-bold border bg-rose-600 text-white border-rose-600 shadow-sm h-[34px]'
+        : 'py-2 rounded-xl text-xs font-bold border bg-slate-50 text-slate-600 border-slate-200 h-[34px]';
+      document.getElementById('nanny-remark').value = rec.nanny.remark;
+      const nannyBy = document.getElementById('nanny-updated-by');
+      nannyBy.textContent = rec.nanny.by ? `Updated by ${rec.nanny.by}` : '';
+      nannyBy.classList.toggle('hidden', !rec.nanny.by);
+    }
+
+    // -------------------- TAB 2: CALENDAR --------------------
+    window.shiftCalendarMonth = function(delta) {
+      const [y, m] = state.viewMonth.split('-').map(Number);
+      const d = new Date(y, m - 1 + delta, 1);
+      state.viewMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      renderAll();
+    };
+
+    window.jumpToDateFromCalendar = function(iso) {
+      state.selectedDate = iso;
+      switchTab('today');
+    };
+
+    function renderCalendar() {
+      const ym = state.viewMonth;
+      document.getElementById('calendar-month-title').textContent = getMonthLabel(ym);
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+
+      const days = getMonthDays(ym);
+      const firstDayOfWeek = parseDateParts(days[0]).dateObj.getDay();
+      const md = state.household.months[ym];
+      const advDates = new Set((md?.advances || []).map((a) => a.date));
+      const todayISO = getTodayISO();
+
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        grid.appendChild(document.createElement('div'));
+      }
+
+      days.forEach((iso) => {
+        const { d } = parseDateParts(iso);
+        const sun = isSunday(iso);
+        const rec = getDayRecord(iso);
+        const hasAdv = advDates.has(iso);
+        const isToday = iso === todayISO;
+
+        const maidDot = rec.maid.status === 'present' ? 'bg-emerald-500' : (rec.maid.status === 'half' ? 'bg-amber-400' : 'bg-rose-500');
+        const cookV = (rec.cook.morning ? 1 : 0) + (rec.cook.afternoon ? 1 : 0) + (rec.cook.evening ? 1 : 0);
+        const cookDot = cookV === 3 ? 'bg-emerald-500' : (cookV === 0 ? 'bg-rose-500' : 'bg-amber-400');
+        const nannyHrs = rec.nanny.absent ? 0 : calcHours(rec.nanny.inTime, rec.nanny.outTime);
+        const nannyDot = rec.nanny.absent ? 'bg-rose-500' : (nannyHrs !== 9 ? 'bg-amber-400' : 'bg-emerald-500');
+
+        const cell = document.createElement('button');
+        cell.onclick = () => jumpToDateFromCalendar(iso);
+        cell.className = `relative flex flex-col items-center justify-between p-1.5 h-14 rounded-xl border text-xs font-bold transition ${
+          isToday ? 'border-indigo-500 bg-indigo-50/70' : sun ? 'border-slate-100 bg-slate-50 text-slate-400' : 'border-slate-200 bg-white hover:bg-slate-50'
+        }`;
+
+        cell.innerHTML = `
+          <span class="text-[11px] ${isToday ? 'text-indigo-700 font-extrabold' : ''}">${d}</span>
+          ${hasAdv ? '<span class="absolute top-1 right-1 text-[9px] px-1 rounded bg-indigo-100 text-indigo-700 font-extrabold">₹</span>' : ''}
+          ${sun
+            ? '<span class="text-[9px] text-slate-400 font-semibold">Off</span>'
+            : `<div class="flex items-center gap-0.5"><span class="w-1.5 h-1.5 rounded-full ${maidDot}"></span><span class="w-1.5 h-1.5 rounded-full ${cookDot}"></span><span class="w-1.5 h-1.5 rounded-full ${nannyDot}"></span></div>`
+          }
+        `;
+        grid.appendChild(cell);
+      });
+    }
+
+    // -------------------- TAB 3: ADVANCES --------------------
+    window.openAdvanceModal = function() {
+      const s = state.household.settings;
+      const paidBySel = document.getElementById('adv-paid-by');
+      paidBySel.innerHTML = `
+        <option value="${s.husbandName || 'Husband'}">${s.husbandName || 'Husband'}</option>
+        <option value="${s.wifeName || 'Wife'}">${s.wifeName || 'Wife'}</option>
+      `;
+      paidBySel.value = getActiveUserName();
+      document.getElementById('adv-date').value = state.selectedDate;
+      document.getElementById('adv-amount').value = '';
+      document.getElementById('adv-remark').value = '';
+      document.getElementById('advance-modal').classList.remove('hidden');
+    };
+
+    window.closeAdvanceModal = function() {
+      document.getElementById('advance-modal').classList.add('hidden');
+    };
+
+    window.saveAdvance = function() {
+      const staff = document.getElementById('adv-staff').value;
+      const amount = Number(document.getElementById('adv-amount').value);
+      const date = document.getElementById('adv-date').value || getTodayISO();
+      const mode = document.getElementById('adv-mode').value;
+      const paidBy = document.getElementById('adv-paid-by').value;
+      const remark = document.getElementById('adv-remark').value.trim();
+
+      if (!amount || amount <= 0) {
+        showToast('Enter a valid amount');
+        return;
+      }
+
+      const ym = date.slice(0, 7);
+      const md = ensureMonthData(ym);
+      md.advances.push({
+        id: 'adv_' + Date.now(),
+        staff,
+        amount,
+        date,
+        mode,
+        paidBy,
+        remark
+      });
+
+      state.viewMonth = ym;
+      closeAdvanceModal();
+      persistHousehold();
+      showToast(`Advance of ${formatINR(amount)} saved`);
+    };
+
+    window.deleteAdvance = function(ym, id) {
+      const md = ensureMonthData(ym);
+      md.advances = md.advances.filter((a) => a.id !== id);
+      persistHousehold();
+      showToast('Advance deleted');
+    };
+
+    window.setAdvanceFilter = function(f) {
+      state.advanceFilter = f;
+      renderAdvances();
+    };
+
+    function renderAdvances() {
+      const ym = state.viewMonth;
+      document.getElementById('advances-month-title').textContent = getMonthLabel(ym);
+      const advances = state.household.months[ym]?.advances || [];
+
+      const totals = { maid: 0, cook: 0, nanny: 0 };
+      advances.forEach((a) => {
+        if (totals[a.staff] !== undefined) totals[a.staff] += Number(a.amount || 0);
+      });
+
+      document.getElementById('advances-summary-chips').innerHTML = `
+        <div class="bg-white rounded-2xl p-3 border border-slate-200 text-center">
+          <p class="text-[10px] font-bold text-slate-400 uppercase">Maid</p>
+          <p class="text-sm font-extrabold text-slate-900 mt-0.5">${formatINR(totals.maid)}</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3 border border-slate-200 text-center">
+          <p class="text-[10px] font-bold text-slate-400 uppercase">Cook</p>
+          <p class="text-sm font-extrabold text-slate-900 mt-0.5">${formatINR(totals.cook)}</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3 border border-slate-200 text-center">
+          <p class="text-[10px] font-bold text-slate-400 uppercase">Nanny</p>
+          <p class="text-sm font-extrabold text-slate-900 mt-0.5">${formatINR(totals.nanny)}</p>
+        </div>
+      `;
+
+      ['all', 'maid', 'cook', 'nanny'].forEach((f) => {
+        const btn = document.getElementById(`adv-filter-${f}`);
+        btn.className = state.advanceFilter === f
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-bold border bg-indigo-600 text-white border-indigo-600 shrink-0'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-bold border bg-white text-slate-600 border-slate-200 shrink-0';
+      });
+
+      const filtered = advances
+        .filter((a) => state.advanceFilter === 'all' || a.staff === state.advanceFilter)
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      const listEl = document.getElementById('advances-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center text-xs text-slate-400">No advances logged for this month.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((a) => `
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-extrabold uppercase">${a.staff}</span>
+              <span class="text-xs font-extrabold text-slate-900">${formatINR(a.amount)}</span>
+              <span class="text-[10px] font-semibold text-slate-500">• ${a.mode}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">${a.date} • Paid by ${a.paidBy}${a.remark ? ' • ' + a.remark : ''}</p>
+          </div>
+          <button onclick="deleteAdvance('${ym}', '${a.id}')" class="p-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold shrink-0" aria-label="Delete advance">
+            ✕
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // -------------------- TAB 4: PAYROLL ENGINE & RENDER --------------------
+    function computeMonthlyPayroll(ym) {
+      const s = state.household.settings;
+      const days = getMonthDays(ym);
+      const workingDays = days.filter((d) => !isSunday(d));
+      const totalWorkingDays = workingDays.length || 26;
+      const todayISO = getTodayISO();
+      const md = state.household.months[ym];
+      const advances = md?.advances || [];
+
+      const advSum = (staff) => advances.filter((a) => a.staff === staff).reduce((acc, a) => acc + Number(a.amount || 0), 0);
+
+      // 1. Maid
+      let maidAbsentEquiv = 0;
+      const maidLogs = [];
+      workingDays.forEach((iso) => {
+        const rec = getDayRecord(iso).maid;
+        if (rec.status === 'absent') {
+          maidAbsentEquiv += 1;
+          maidLogs.push(`${iso.slice(8)}: Absent${rec.remark ? ' (' + rec.remark + ')' : ''}`);
+        } else if (rec.status === 'half') {
+          maidAbsentEquiv += 0.5;
+          maidLogs.push(`${iso.slice(8)}: Half-Day${rec.remark ? ' (' + rec.remark + ')' : ''}`);
+        } else if (rec.remark) {
+          maidLogs.push(`${iso.slice(8)}: ${rec.remark}`);
+        }
+      });
+      const maidBillableAbsences = Math.max(0, maidAbsentEquiv - Number(s.maidSickDays || 0));
+      const maidDeduction = (maidBillableAbsences / totalWorkingDays) * Number(s.maidBase || 0);
+      const maidAdv = advSum('maid');
+      const maidNet = Math.max(0, Number(s.maidBase || 0) - maidDeduction - maidAdv);
+
+      // 2. Cook
+      let cookMissedVisits = 0;
+      const cookLogs = [];
+      workingDays.forEach((iso) => {
+        const rec = getDayRecord(iso).cook;
+        const missed = [];
+        if (!rec.morning) missed.push('Morn');
+        if (!rec.afternoon) missed.push('Aft');
+        if (!rec.evening) missed.push('Eve');
+        if (missed.length > 0) {
+          cookMissedVisits += missed.length;
+          cookLogs.push(`${iso.slice(8)}: Missed ${missed.join('/')}${rec.remark ? ' (' + rec.remark + ')' : ''}`);
+        } else if (rec.remark) {
+          cookLogs.push(`${iso.slice(8)}: ${rec.remark}`);
+        }
+      });
+      const cookBillableMissed = Math.max(0, cookMissedVisits - Number(s.cookSickVisits || 0));
+      const cookDeduction = (cookBillableMissed / (totalWorkingDays * 3)) * Number(s.cookBase || 0);
+      const cookAdv = advSum('cook');
+      const cookNet = Math.max(0, Number(s.cookBase || 0) - cookDeduction - cookAdv);
+
+      // 3. Nanny
+      let nannyAccruedHrs = 0;
+      let nannyProjectedHrs = 0;
+      const nannyLogs = [];
+      workingDays.forEach((iso) => {
+        const rec = getDayRecord(iso).nanny;
+        const hrs = rec.absent ? 0 : calcHours(rec.inTime, rec.outTime);
+        nannyProjectedHrs += hrs;
+        if (iso <= todayISO) {
+          nannyAccruedHrs += hrs;
+        }
+        if (rec.absent) {
+          nannyLogs.push(`${iso.slice(8)}: Absent${rec.remark ? ' (' + rec.remark + ')' : ''}`);
+        } else if (hrs !== 9 || rec.remark) {
+          nannyLogs.push(`${iso.slice(8)}: ${hrs.toFixed(1)} hrs (${rec.inTime}–${rec.outTime})${rec.remark ? ' - ' + rec.remark : ''}`);
+        }
+      });
+      const rate = Number(s.nannyRate || 150);
+      const nannyAccruedGross = nannyAccruedHrs * rate;
+      const nannyProjectedGross = nannyProjectedHrs * rate;
+      const nannyAdv = advSum('nanny');
+      const nannyAccruedNet = Math.max(0, nannyAccruedGross - nannyAdv);
+      const nannyProjectedNet = Math.max(0, nannyProjectedGross - nannyAdv);
+
+      return {
+        totalWorkingDays,
+        maid: { base: s.maidBase, absentEquiv: maidAbsentEquiv, deduction: maidDeduction, adv: maidAdv, net: maidNet, logs: maidLogs, settled: !!md?.settled?.maid },
+        cook: { base: s.cookBase, missedVisits: cookMissedVisits, deduction: cookDeduction, adv: cookAdv, net: cookNet, logs: cookLogs, settled: !!md?.settled?.cook },
+        nanny: {
+          rate,
+          cap: Number(s.nannyBudgetCap || 35000),
+          accruedHrs: nannyAccruedHrs,
+          projectedHrs: nannyProjectedHrs,
+          accruedGross: nannyAccruedGross,
+          projectedGross: nannyProjectedGross,
+          adv: nannyAdv,
+          accruedNet: nannyAccruedNet,
+          projectedNet: nannyProjectedNet,
+          logs: nannyLogs,
+          settled: !!md?.settled?.nanny
+        }
+      };
+    }
+
+    window.toggleSettled = function(ym, staff) {
+      const md = ensureMonthData(ym);
+      md.settled[staff] = !md.settled[staff];
+      persistHousehold();
+      showToast(md.settled[staff] ? `${staff.toUpperCase()} marked Paid` : `${staff.toUpperCase()} marked Unpaid`);
+    };
+
+    window.copyWhatsAppSummary = function(ym, staff) {
+      const p = computeMonthlyPayroll(ym);
+      const monthName = getMonthLabel(ym);
+      let text = `*HomeStaff Payroll — ${monthName}*\n`;
+
+      if (staff === 'maid') {
+        text += `Staff: Maid\nBase Salary: ${formatINR(p.maid.base)}\nAbsences: ${p.maid.absentEquiv} days (Deduction: -${formatINR(p.maid.deduction)})\nAdvances: -${formatINR(p.maid.adv)}\n*Net Payable: ${formatINR(p.maid.net)}*`;
+      } else if (staff === 'cook') {
+        text += `Staff: Cook\nBase Salary: ${formatINR(p.cook.base)}\nMissed Visits: ${p.cook.missedVisits} (Deduction: -${formatINR(p.cook.deduction)})\nAdvances: -${formatINR(p.cook.adv)}\n*Net Payable: ${formatINR(p.cook.net)}*`;
+      } else {
+        text += `Staff: Nanny\nHours Worked So Far: ${p.nanny.accruedHrs.toFixed(1)} hrs (${formatINR(p.nanny.accruedGross)})\nProjected Month Hours: ${p.nanny.projectedHrs.toFixed(1)} hrs (${formatINR(p.nanny.projectedGross)})\nAdvances: -${formatINR(p.nanny.adv)}\n*Projected Net Payable: ${formatINR(p.nanny.projectedNet)}*`;
+      }
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('WhatsApp summary copied!');
+      } catch (e) {
+        showToast('Copy failed');
+      }
+      document.body.removeChild(ta);
+    };
+
+    function renderPayroll() {
+      const ym = state.viewMonth;
+      document.getElementById('payroll-month-title').textContent = getMonthLabel(ym);
+      const p = computeMonthlyPayroll(ym);
+      const capPct = Math.min(100, Math.round((p.nanny.projectedGross / p.nanny.cap) * 100));
+      const barColor = capPct >= 95 ? 'bg-rose-500' : capPct >= 80 ? 'bg-amber-500' : 'bg-emerald-500';
+
+      document.getElementById('payroll-cards').innerHTML = `
+        <!-- MAID PAYROLL -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900">Maid</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${p.maid.settled ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
+              ${p.maid.settled ? 'Paid ✓' : 'Pending'}
+            </span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 rounded-xl p-2.5">
+            <div><p class="text-[10px] text-slate-400 font-bold">Base</p><p class="text-xs font-extrabold">${formatINR(p.maid.base)}</p></div>
+            <div><p class="text-[10px] text-slate-400 font-bold">Deduction</p><p class="text-xs font-extrabold text-rose-600">-${formatINR(p.maid.deduction)}</p></div>
+            <div><p class="text-[10px] text-slate-400 font-bold">Advances</p><p class="text-xs font-extrabold text-amber-600">-${formatINR(p.maid.adv)}</p></div>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-xs font-bold text-slate-500">Net Payable</span>
+            <span class="text-lg font-extrabold text-indigo-700">${formatINR(p.maid.net)}</span>
+          </div>
+          <details class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2.5">
+            <summary class="font-bold cursor-pointer text-slate-700">Review Sheet (${p.maid.logs.length} items)</summary>
+            <ul class="mt-2 space-y-1 list-disc list-inside text-[11px]">
+              ${p.maid.logs.length ? p.maid.logs.map((l) => `<li>${l}</li>`).join('') : '<li>Full attendance (no absences or remarks)</li>'}
+            </ul>
+          </details>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="copyWhatsAppSummary('${ym}', 'maid')" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Copy WhatsApp</button>
+            <button onclick="toggleSettled('${ym}', 'maid')" class="py-2 rounded-xl ${p.maid.settled ? 'bg-slate-200 text-slate-700' : 'bg-emerald-600 text-white'} text-xs font-bold">
+              ${p.maid.settled ? 'Mark Unpaid' : 'Mark Paid'}
+            </button>
+          </div>
+        </div>
+
+        <!-- COOK PAYROLL -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900">Cook</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${p.cook.settled ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
+              ${p.cook.settled ? 'Paid ✓' : 'Pending'}
+            </span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 rounded-xl p-2.5">
+            <div><p class="text-[10px] text-slate-400 font-bold">Base</p><p class="text-xs font-extrabold">${formatINR(p.cook.base)}</p></div>
+            <div><p class="text-[10px] text-slate-400 font-bold">Missed (${p.cook.missedVisits})</p><p class="text-xs font-extrabold text-rose-600">-${formatINR(p.cook.deduction)}</p></div>
+            <div><p class="text-[10px] text-slate-400 font-bold">Advances</p><p class="text-xs font-extrabold text-amber-600">-${formatINR(p.cook.adv)}</p></div>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-xs font-bold text-slate-500">Net Payable</span>
+            <span class="text-lg font-extrabold text-indigo-700">${formatINR(p.cook.net)}</span>
+          </div>
+          <details class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2.5">
+            <summary class="font-bold cursor-pointer text-slate-700">Review Sheet (${p.cook.logs.length} items)</summary>
+            <ul class="mt-2 space-y-1 list-disc list-inside text-[11px]">
+              ${p.cook.logs.length ? p.cook.logs.map((l) => `<li>${l}</li>`).join('') : '<li>All 3 daily visits completed</li>'}
+            </ul>
+          </details>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="copyWhatsAppSummary('${ym}', 'cook')" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Copy WhatsApp</button>
+            <button onclick="toggleSettled('${ym}', 'cook')" class="py-2 rounded-xl ${p.cook.settled ? 'bg-slate-200 text-slate-700' : 'bg-emerald-600 text-white'} text-xs font-bold">
+              ${p.cook.settled ? 'Mark Unpaid' : 'Mark Paid'}
+            </button>
+          </div>
+        </div>
+
+        <!-- NANNY PAYROLL -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900">Nanny (${formatINR(p.nanny.rate)}/hr)</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${p.nanny.settled ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
+              ${p.nanny.settled ? 'Paid ✓' : 'Pending'}
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 bg-slate-50 rounded-xl p-2.5">
+            <div>
+              <p class="text-[10px] text-slate-400 font-bold">Accrued So Far (${p.nanny.accruedHrs.toFixed(1)}h)</p>
+              <p class="text-sm font-extrabold text-slate-900">${formatINR(p.nanny.accruedGross)}</p>
+              <p class="text-[10px] text-slate-500">Net: ${formatINR(p.nanny.accruedNet)}</p>
+            </div>
+            <div>
+              <p class="text-[10px] text-slate-400 font-bold">Projected Month (${p.nanny.projectedHrs.toFixed(1)}h)</p>
+              <p class="text-sm font-extrabold text-indigo-700">${formatINR(p.nanny.projectedGross)}</p>
+              <p class="text-[10px] text-slate-500">Net: ${formatINR(p.nanny.projectedNet)}</p>
+            </div>
+          </div>
+
+          <!-- Budget Cap Progress Bar -->
+          <div>
+            <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
+              <span>Monthly Budget Cap</span>
+              <span>${formatINR(p.nanny.projectedGross)} / ${formatINR(p.nanny.cap)} (${capPct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all" style="width: ${capPct}%"></div>
+            </div>
+          </div>
+
+          <details class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2.5">
+            <summary class="font-bold cursor-pointer text-slate-700">Review Sheet (${p.nanny.logs.length} edits/absences)</summary>
+            <ul class="mt-2 space-y-1 list-disc list-inside text-[11px]">
+              ${p.nanny.logs.length ? p.nanny.logs.map((l) => `<li>${l}</li>`).join('') : '<li>Standard 9 hrs/day across all working days</li>'}
+            </ul>
+          </details>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="copyWhatsAppSummary('${ym}', 'nanny')" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Copy WhatsApp</button>
+            <button onclick="toggleSettled('${ym}', 'nanny')" class="py-2 rounded-xl ${p.nanny.settled ? 'bg-slate-200 text-slate-700' : 'bg-emerald-600 text-white'} text-xs font-bold">
+              ${p.nanny.settled ? 'Mark Unpaid' : 'Mark Paid'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------- TAB 5: SETTINGS --------------------
+    function syncSettingsUI() {
+      const s = state.household.settings;
+      document.getElementById('setting-household-code').value = state.householdCode;
+      document.getElementById('setting-husband-name').value = s.husbandName;
+      document.getElementById('setting-wife-name').value = s.wifeName;
+      document.getElementById('setting-maid-base').value = s.maidBase;
+      document.getElementById('setting-maid-sick').value = s.maidSickDays;
+      document.getElementById('setting-cook-base').value = s.cookBase;
+      document.getElementById('setting-cook-sick').value = s.cookSickVisits;
+      document.getElementById('setting-nanny-rate').value = s.nannyRate;
+      document.getElementById('setting-nanny-cap').value = s.nannyBudgetCap;
+    }
+
+    window.saveHouseholdCode = function() {
+      const code = document.getElementById('setting-household-code').value.trim();
+      if (!code) {
+        showToast('Household code cannot be empty');
+        return;
+      }
+      state.householdCode = code;
+      localStorage.setItem('homestaff_code', code);
+      connectFirestore();
+      showToast('Synced to household: ' + code);
+    };
+
+    window.saveRulesSettings = function() {
+      state.household.settings = {
+        husbandName: document.getElementById('setting-husband-name').value.trim() || 'Husband',
+        wifeName: document.getElementById('setting-wife-name').value.trim() || 'Wife',
+        maidBase: Number(document.getElementById('setting-maid-base').value) || 3500,
+        maidSickDays: Number(document.getElementById('setting-maid-sick').value) || 0,
+        cookBase: Number(document.getElementById('setting-cook-base').value) || 9000,
+        cookSickVisits: Number(document.getElementById('setting-cook-sick').value) || 0,
+        nannyRate: Number(document.getElementById('setting-nanny-rate').value) || 150,
+        nannyBudgetCap: Number(document.getElementById('setting-nanny-cap').value) || 35000
+      };
+      persistHousehold();
+      showToast('Rules & settings saved');
+    };
+
+    // -------------------- MASTER RENDER & BOOTSTRAP --------------------
+    function renderAll() {
+      renderHeader();
+      renderToday();
+      renderCalendar();
+      renderAdvances();
+      renderPayroll();
+    }
+
     window.addEventListener('online', () => {
-      if (auth?.currentUser) connectFirestore();
+      if (auth.currentUser) connectFirestore();
     });
     window.addEventListener('offline', () => setSyncStatus('offline'));
-// ... existing code ...
-    // Start App with Auth Listener
-    window.addEventListener('DOMContentLoaded', () => {
-      if (!auth) return;
 
+    window.addEventListener('DOMContentLoaded', () => {
       getRedirectResult(auth).catch((err) => {
-        if (err.code === 'auth/unauthorized-domain') {
-          showAuthError(`Domain "${window.location.hostname}" is not authorized. Add it in Firebase Console → Authentication → Settings → Authorized domains.`);
+        if (err?.code === 'auth/unauthorized-domain') {
+          showAuthError(`Domain "${window.location.hostname}" is not authorized in Firebase Console.`);
         } else if (err) {
           showAuthError(err.message || 'Sign-in failed.');
         }
@@ -259,4 +1467,3 @@
   </script>
 </body>
 </html>
-```
