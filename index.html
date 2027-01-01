@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>HomeStaff — Attendance, Advances & Payroll</title>
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Google Fonts: Inter -->
@@ -26,10 +26,10 @@
     .bg-striped-indigo {
       background-image: repeating-linear-gradient(
         45deg,
-        rgba(99, 102, 241, 0.35),
-        rgba(99, 102, 241, 0.35) 8px,
-        rgba(99, 102, 241, 0.16) 8px,
-        rgba(99, 102, 241, 0.16) 16px
+        rgba(99, 102, 241, 0.32),
+        rgba(99, 102, 241, 0.32) 8px,
+        rgba(99, 102, 241, 0.14) 8px,
+        rgba(99, 102, 241, 0.14) 16px
       );
     }
     @keyframes slideUp {
@@ -39,36 +39,40 @@
     .animate-slide-up {
       animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen pb-24 selection:bg-indigo-100">
 
   <!-- ==================== STICKY TOP HEADER ==================== -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-md mx-auto px-4 pt-3 pb-2.5">
-      <!-- Brand, Sync Status, Active User Switcher -->
+    <div class="max-w-md mx-auto px-3.5 pt-3 pb-2.5">
+      <!-- Brand, Sync Badge, Active User Toggle & Quick + Advance -->
       <div class="flex items-center justify-between gap-2 mb-2.5">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-xs shadow-sm">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-xs shadow-sm shrink-0">
             HS
           </div>
-          <div>
-            <h1 class="text-sm font-extrabold text-slate-900 leading-tight">HomeStaff</h1>
+          <div class="min-w-0">
+            <h1 class="text-sm font-extrabold text-slate-900 leading-tight truncate">HomeStaff</h1>
             <div class="flex items-center gap-1.5">
-              <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-              <span id="sync-text" class="text-[11px] font-medium text-slate-500">Connecting...</span>
+              <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+              <span id="sync-text" class="text-[11px] font-semibold text-slate-500 truncate">Syncing...</span>
             </div>
           </div>
         </div>
 
-        <!-- 1-Tap Active User Switcher -->
-        <button onclick="toggleUserProfile()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 active:scale-95 transition text-xs font-bold text-indigo-700 border border-indigo-100" title="Tap to switch active user">
-          <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
-          <span id="active-user-label">Husband</span>
-          <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- 1-Tap Active User Toggle -->
+          <button onclick="toggleUserProfile()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 active:scale-95 transition text-xs font-bold text-indigo-700 border border-indigo-100" title="Tap to switch user">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+            <span id="active-user-label">Husband</span>
+          </button>
+
+          <!-- Quick + Advance Button -->
+          <button onclick="openQuickAdvance()" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition text-xs font-bold text-white shadow-sm">
+            + Advance
+          </button>
+        </div>
       </div>
 
       <!-- Month Selector -->
@@ -85,34 +89,28 @@
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="max-w-md mx-auto px-4 pt-4">
+  <main class="max-w-md mx-auto px-3.5 pt-3.5">
 
     <!-- ==================== TAB 1: TODAY ==================== -->
     <section id="view-today" class="space-y-3.5">
-      <!-- Date Navigator + Quick Advance Button -->
-      <div class="flex items-center gap-2">
-        <div class="flex-1 flex items-center justify-between bg-white rounded-2xl p-2 border border-slate-200 shadow-sm">
-          <button onclick="changeSelectedDay(-1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 active:scale-95 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
-          </button>
-          <div class="text-center px-1">
-            <p id="today-date-title" class="text-xs font-extrabold text-slate-900">Fri, 1 Jan 2027</p>
-            <p id="today-date-sub" class="text-[10px] font-semibold text-indigo-600">Today • Auto-filled</p>
-          </div>
-          <button onclick="changeSelectedDay(1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 active:scale-95 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-          </button>
+      <!-- Date Navigator -->
+      <div class="flex items-center justify-between bg-white rounded-2xl p-2 border border-slate-200 shadow-sm">
+        <button onclick="changeSelectedDay(-1)" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 active:scale-95 transition" aria-label="Previous Day">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        <div class="text-center px-2">
+          <p id="today-date-title" class="text-sm font-extrabold text-slate-900">Fri, 1 Jan 2027</p>
+          <p id="today-date-sub" class="text-[11px] font-semibold text-indigo-600">Today • Auto-filled Present</p>
         </div>
-
-        <button onclick="openQuickAdvanceModal()" class="px-3 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold shadow-sm transition flex flex-col items-center justify-center leading-tight">
-          <span>+ Advance</span>
+        <button onclick="changeSelectedDay(1)" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 active:scale-95 transition" aria-label="Next Day">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
         </button>
       </div>
 
       <!-- Current Month Net Payables Summary Strip -->
       <div id="today-summary-strip" class="grid grid-cols-3 gap-2"></div>
 
-      <!-- Staff Cards for Selected Date -->
+      <!-- Staff Attendance Cards -->
       <div id="today-staff-cards" class="space-y-3"></div>
     </section>
 
@@ -127,7 +125,7 @@
 
       <!-- Calendar Card -->
       <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
-        <p class="text-[11px] font-medium text-slate-500 mb-3">Tap any date to edit attendance or remark. <span class="text-amber-600 font-bold">₹</span> marks advance paid.</p>
+        <p class="text-[11px] font-medium text-slate-500 mb-3">Tap any date to view or edit attendance. <span class="text-amber-600 font-bold">₹</span> marks advance paid.</p>
 
         <!-- Weekday Headers -->
         <div class="grid grid-cols-7 gap-1 text-center mb-1.5">
@@ -153,7 +151,7 @@
       <!-- Monthly Summary Chips -->
       <div id="advances-summary-chips" class="grid grid-cols-3 gap-2"></div>
 
-      <!-- Log New Advance Form -->
+      <!-- Log Advance Form -->
       <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
         <h2 class="text-sm font-extrabold text-slate-900 mb-3">Log Advance Payment</h2>
         <div class="space-y-3">
@@ -192,7 +190,7 @@
           </div>
 
           <button onclick="addAdvanceFromForm()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs font-bold shadow-sm transition">
-            Save Advance (Paid by <span id="adv-paid-by-label">Husband</span>)
+            Save Advance (Logged by <span id="adv-paid-by-label">Husband</span>)
           </button>
         </div>
       </div>
@@ -212,13 +210,13 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: PAYROLL & REVIEW ==================== -->
+    <!-- ==================== TAB 4: PAYROLL ==================== -->
     <section id="view-payroll" class="hidden space-y-4">
       <!-- Grand Total Banner -->
       <div class="bg-gradient-to-br from-indigo-600 to-indigo-700 rounded-2xl p-4 text-white shadow-md">
         <p class="text-[11px] font-semibold text-indigo-100 uppercase tracking-wide">Total Projected Net Payable</p>
         <p id="payroll-grand-total" class="text-3xl font-extrabold tracking-tight mt-0.5">₹0</p>
-        <p id="payroll-grand-sub" class="text-xs text-indigo-200 mt-1">After deducting all monthly advances</p>
+        <p class="text-xs text-indigo-200 mt-1">After sick leave adjustments & monthly advances</p>
       </div>
 
       <!-- Detailed Staff Payroll Cards -->
@@ -228,18 +226,23 @@
     <!-- ==================== TAB 5: SETTINGS ==================== -->
     <section id="view-settings" class="hidden space-y-4">
       <!-- Household Sync Card -->
-      <div class="bg-indigo-50 rounded-2xl p-4 border border-indigo-100">
-        <h2 class="text-sm font-extrabold text-indigo-950 mb-1">Shared Household Sync</h2>
-        <p class="text-xs text-indigo-700 mb-3">Enter the exact same code on both your and your wife's phone for real-time sync.</p>
+      <div class="bg-indigo-50 rounded-2xl p-4 border border-indigo-100 space-y-3">
+        <div>
+          <h2 class="text-sm font-extrabold text-indigo-950">Shared Household Sync</h2>
+          <p class="text-xs text-indigo-700 mt-0.5">Use the exact same Household Code on both your and your wife's phone for real-time Firestore sync.</p>
+        </div>
         <div class="flex gap-2">
-          <input id="set-household-code" type="text" class="flex-1 px-3 py-2.5 rounded-xl border border-indigo-200 bg-white text-sm font-extrabold uppercase tracking-wider text-indigo-900" />
-          <button onclick="copyHouseholdCode()" class="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+          <input id="set-household-code" type="text" placeholder="homestaff-home" class="flex-1 px-3 py-2.5 rounded-xl border border-indigo-200 bg-white text-sm font-bold text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button onclick="copyHouseholdCode()" class="px-3.5 py-2.5 rounded-xl bg-white border border-indigo-200 text-indigo-700 text-xs font-bold hover:bg-indigo-100 transition">
             Copy
           </button>
         </div>
+        <button onclick="connectHouseholdCode()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs font-bold shadow-sm transition">
+          Save & Connect Household
+        </button>
       </div>
 
-      <!-- Users & Rules Form -->
+      <!-- Users & Salary Rules -->
       <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-4">
         <h2 class="text-sm font-extrabold text-slate-900">Users & Salary Rules</h2>
 
@@ -281,23 +284,15 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
-          <div>
-            <p class="text-xs font-bold text-slate-800">Nanny Works Sundays by Default?</p>
-            <p class="text-[11px] text-slate-500">Off = Mon–Sat (9am–6pm). You can always edit any day.</p>
-          </div>
-          <input id="set-nanny-sundays" type="checkbox" class="w-5 h-5 accent-indigo-600 rounded" />
-        </div>
-
-        <button onclick="saveSettings()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm transition">
-          Save Settings
+        <button onclick="saveRulesSettings()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm transition">
+          Save Rules
         </button>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================== 5-TAB FIXED BOTTOM NAVIGATION ==================== -->
+  <!-- ==================== 5-TAB BOTTOM NAVIGATION ==================== -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200">
     <div class="max-w-md mx-auto grid grid-cols-5">
       <button onclick="switchTab('today')" id="nav-today" class="flex flex-col items-center py-2.5 text-indigo-600 transition">
@@ -357,25 +352,49 @@
   </div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-lg transition-all">
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-lg">
     Saved!
   </div>
 
-  <!-- ==================== FIREBASE & APPLICATION LOGIC ==================== -->
+  <!-- ==================== FIREBASE v10 & APP LOGIC ==================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // -------------------- GLOBAL STATE --------------------
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'homestaff-tracker';
+    // User's exact Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyBfixTu-Gdiz0bEp0_f6DEX9hX6EKxRbK4",
+      authDomain: "homestaff-a210a.firebaseapp.com",
+      projectId: "homestaff-a210a",
+      storageBucket: "homestaff-a210a.firebasestorage.app",
+      messagingSenderId: "389800398261",
+      appId: "1:389800398261:web:1baab8b306578d2bcfddfc"
+    };
+
+    // Initialize Firebase & Firestore
     let db = null;
-    let auth = null;
-    let currentUser = null;
-    let unsubscribeMonth = null;
-    let unsubscribeSettings = null;
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+    } catch (e) {
+      console.error("Firebase init failed:", e);
+    }
 
+    let unsubscribeHousehold = null;
     const todayObj = new Date();
+
+    const DEFAULT_SETTINGS = {
+      user1: 'Husband',
+      user2: 'Wife',
+      maidSalary: 3500,
+      maidSickDays: 1,
+      cookSalary: 9000,
+      cookSickDays: 1,
+      nannyRate: 150,
+      nannyBudget: 35000
+    };
+
+    // Application State
     const state = {
       activeTab: 'today',
       calendarStaff: 'maid',
@@ -384,31 +403,17 @@
       viewYear: todayObj.getFullYear(),
       viewMonth: todayObj.getMonth(),
       selectedDay: todayObj.getDate(),
-      householdCode: 'HOME2027',
-      activeUserIdx: 0,
-      settings: {
-        user1: 'Husband',
-        user2: 'Wife',
-        maidSalary: 3500,
-        maidSickDays: 1,
-        cookSalary: 9000,
-        cookSickDays: 1,
-        nannyRate: 150,
-        nannyBudget: 35000,
-        nannyDefaultSundays: false
-      },
-      // Month document data
-      monthData: {
-        maid: {},
-        cook: {},
-        nanny: {},
-        advances: [], // [{ id, staff, amount, date, mode, paidBy, remark }]
-        settled: { maid: false, cook: false, nanny: false }
+      householdCode: localStorage.getItem('homestaff_code') || 'homestaff-home',
+      activeUserIdx: Number(localStorage.getItem('homestaff_active_user') || 0),
+      // Synced household data stored in Firestore doc `households/{householdCode}`
+      household: {
+        settings: { ...DEFAULT_SETTINGS },
+        months: {} // { "YYYY-MM": { maid: {}, cook: {}, nanny: {}, advances: [], settled: { maid, cook, nanny } } }
       },
       editing: null
     };
 
-    // -------------------- HELPERS --------------------
+    // -------------------- DATE & FORMAT HELPERS --------------------
     const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     const SHORT_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     const DAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -420,7 +425,7 @@
     function getDaysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
     function getDayOfWeek(y, m, d) { return new Date(y, m, d).getDay(); }
     function formatINR(num) { return '₹' + Math.round(num).toLocaleString('en-IN'); }
-    function getActiveUserName() { return state.activeUserIdx === 0 ? state.settings.user1 : state.settings.user2; }
+    function getActiveUserName() { return state.activeUserIdx === 0 ? state.household.settings.user1 : state.household.settings.user2; }
 
     function formatShortDate(dateStr) {
       if (!dateStr) return '';
@@ -435,6 +440,26 @@
       const [oh, om] = outTime.split(':').map(Number);
       const diffMins = (oh * 60 + om) - (ih * 60 + im);
       return diffMins > 0 ? Math.round((diffMins / 60) * 100) / 100 : 0;
+    }
+
+    function getCurrentMonthData() {
+      const key = getMonthKey();
+      if (!state.household.months[key]) {
+        state.household.months[key] = {
+          maid: {},
+          cook: {},
+          nanny: {},
+          advances: [],
+          settled: { maid: false, cook: false, nanny: false }
+        };
+      }
+      const md = state.household.months[key];
+      if (!md.maid) md.maid = {};
+      if (!md.cook) md.cook = {};
+      if (!md.nanny) md.nanny = {};
+      if (!Array.isArray(md.advances)) md.advances = [];
+      if (!md.settled) md.settled = { maid: false, cook: false, nanny: false };
+      return md;
     }
 
     function showToast(msg) {
@@ -461,133 +486,116 @@
       document.body.removeChild(ta);
     }
 
-    // -------------------- FIREBASE SYNC --------------------
-    async function initFirebase() {
-      try {
-        if (typeof __firebase_config === 'undefined') {
-          setSyncStatus('local', 'Local Preview');
-          syncSettingsInputs();
-          renderAll();
-          return;
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        // RULE 3: Auth before queries
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-        currentUser = auth.currentUser;
-        setSyncStatus('live', `Synced • ${state.householdCode}`);
-        subscribeToSettings();
-        subscribeToMonth();
-      } catch (err) {
-        console.error('Firebase init error:', err);
-        setSyncStatus('error', 'Offline Mode');
-        syncSettingsInputs();
-        renderAll();
-      }
-    }
-
-    function setSyncStatus(mode, text) {
+    // -------------------- SYNC STATUS & LOCAL CACHE --------------------
+    function setSyncStatus(status) {
       const dot = document.getElementById('sync-dot');
       const label = document.getElementById('sync-text');
-      label.textContent = text;
-      dot.className = 'w-2 h-2 rounded-full ' + (
-        mode === 'live' ? 'bg-emerald-500' :
-        mode === 'local' ? 'bg-indigo-500' :
-        'bg-amber-500'
-      );
+      if (status === 'synced') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+        label.textContent = 'Synced';
+      } else if (status === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+        label.textContent = 'Syncing...';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
+        label.textContent = 'Offline';
+      }
     }
 
-    // RULE 1: Strict public data paths
-    function getSettingsDocRef() {
-      return doc(db, 'artifacts', appId, 'public', 'data', 'household_settings', state.householdCode);
-    }
-    function getMonthDocRef(monthKey = getMonthKey()) {
-      return doc(db, 'artifacts', appId, 'public', 'data', 'household_attendance', `${state.householdCode}_${monthKey}`);
+    function getCacheKey(code = state.householdCode) {
+      return `homestaff_cache_${code}`;
     }
 
-    function subscribeToSettings() {
-      if (!db || !currentUser) return;
-      if (unsubscribeSettings) unsubscribeSettings();
-      unsubscribeSettings = onSnapshot(getSettingsDocRef(), (snap) => {
-        if (snap.exists()) {
-          state.settings = { ...state.settings, ...snap.data() };
-          syncSettingsInputs();
-          renderAll();
+    function loadFromLocalCache() {
+      try {
+        const raw = localStorage.getItem(getCacheKey());
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.household = {
+            settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
+            months: parsed.months || {}
+          };
         } else {
-          syncSettingsInputs();
+          state.household = { settings: { ...DEFAULT_SETTINGS }, months: {} };
         }
-      }, (err) => console.error('Settings sync error:', err));
+      } catch (e) {
+        console.error('Cache read error:', e);
+      }
     }
 
-    function subscribeToMonth() {
-      if (!db || !currentUser) {
-        renderAll();
+    function saveToLocalCache() {
+      try {
+        localStorage.setItem(getCacheKey(), JSON.stringify(state.household));
+      } catch (e) {
+        console.error('Cache write error:', e);
+      }
+    }
+
+    // -------------------- FIRESTORE REAL-TIME SYNC --------------------
+    function connectFirestore() {
+      loadFromLocalCache();
+      syncSettingsInputs();
+      renderAll();
+
+      if (!db || !navigator.onLine) {
+        setSyncStatus('offline');
         return;
       }
-      if (unsubscribeMonth) unsubscribeMonth();
-      unsubscribeMonth = onSnapshot(getMonthDocRef(), (snap) => {
+
+      setSyncStatus('syncing');
+      if (unsubscribeHousehold) unsubscribeHousehold();
+
+      const householdRef = doc(db, 'households', state.householdCode);
+      unsubscribeHousehold = onSnapshot(householdRef, (snap) => {
         if (snap.exists()) {
           const data = snap.data();
-          state.monthData = {
-            maid: data.maid || {},
-            cook: data.cook || {},
-            nanny: data.nanny || {},
-            advances: Array.isArray(data.advances) ? data.advances : [],
-            settled: data.settled || { maid: false, cook: false, nanny: false }
+          state.household = {
+            settings: { ...DEFAULT_SETTINGS, ...(data.settings || {}) },
+            months: data.months || {}
           };
-        } else {
-          state.monthData = {
-            maid: {},
-            cook: {},
-            nanny: {},
-            advances: [],
-            settled: { maid: false, cook: false, nanny: false }
-          };
+          saveToLocalCache();
+          syncSettingsInputs();
+          renderAll();
         }
-        renderAll();
-      }, (err) => console.error('Month sync error:', err));
+        setSyncStatus('synced');
+      }, (err) => {
+        console.error('Firestore listener error:', err);
+        setSyncStatus('offline');
+      });
     }
 
-    async function persistMonthData() {
+    async function persistHousehold() {
+      saveToLocalCache();
       renderAll();
-      if (!db || !currentUser) return;
+      if (!db || !navigator.onLine) {
+        setSyncStatus('offline');
+        return;
+      }
+      setSyncStatus('syncing');
       try {
-        await setDoc(getMonthDocRef(), {
-          maid: state.monthData.maid,
-          cook: state.monthData.cook,
-          nanny: state.monthData.nanny,
-          advances: state.monthData.advances,
-          settled: state.monthData.settled,
+        const householdRef = doc(db, 'households', state.householdCode);
+        await setDoc(householdRef, {
+          settings: state.household.settings,
+          months: state.household.months,
           updatedAt: Date.now()
         }, { merge: true });
+        setSyncStatus('synced');
       } catch (err) {
-        console.error('Save error:', err);
-        showToast('Sync failed — check connection');
+        console.error('Firestore save error:', err);
+        setSyncStatus('offline');
+        showToast('Saved locally (offline)');
       }
     }
 
-    async function persistSettings() {
-      renderAll();
-      if (!db || !currentUser) return;
-      try {
-        await setDoc(getSettingsDocRef(), state.settings, { merge: true });
-      } catch (err) {
-        console.error('Settings save error:', err);
-      }
-    }
+    window.addEventListener('online', () => connectFirestore());
+    window.addEventListener('offline', () => setSyncStatus('offline'));
 
     // -------------------- EFFECTIVE DAY STATUS GETTERS --------------------
     function getMaidDay(y, m, d) {
       const dow = getDayOfWeek(y, m, d);
       const dateStr = getDateStr(y, m, d);
-      const override = state.monthData.maid[dateStr];
+      const md = getCurrentMonthData();
+      const override = md.maid[dateStr];
       if (dow === 0) {
         return { isOff: true, status: 'off', remark: override?.remark || '', isOverride: !!override, updatedBy: override?.updatedBy };
       }
@@ -603,7 +611,8 @@
     function getCookDay(y, m, d) {
       const dow = getDayOfWeek(y, m, d);
       const dateStr = getDateStr(y, m, d);
-      const override = state.monthData.cook[dateStr];
+      const md = getCurrentMonthData();
+      const override = md.cook[dateStr];
       if (dow === 0) {
         return { isOff: true, visits: { m: false, a: false, e: false }, missedCount: 0, remark: override?.remark || '', isOverride: !!override, updatedBy: override?.updatedBy };
       }
@@ -622,8 +631,9 @@
     function getNannyDay(y, m, d) {
       const dow = getDayOfWeek(y, m, d);
       const dateStr = getDateStr(y, m, d);
-      const override = state.monthData.nanny[dateStr];
-      const defaultWorking = dow !== 0 || state.settings.nannyDefaultSundays;
+      const md = getCurrentMonthData();
+      const override = md.nanny[dateStr];
+      const defaultWorking = dow !== 0;
 
       if (override) {
         const hours = override.absent ? 0 : (typeof override.hours === 'number' ? override.hours : calcHoursBetween(override.inTime, override.outTime));
@@ -645,12 +655,14 @@
       return { isOff: false, absent: false, inTime: '09:00', outTime: '18:00', hours: 9, remark: '', isOverride: false };
     }
 
-    // -------------------- PAYROLL & ADVANCE CALCULATIONS --------------------
+    // -------------------- PAYROLL & PROJECTION CALCULATIONS --------------------
     function calculatePayroll() {
       const y = state.viewYear;
       const m = state.viewMonth;
       const totalDays = getDaysInMonth(y, m);
       const todayStr = getTodayStr();
+      const s = state.household.settings;
+      const monthData = getCurrentMonthData();
 
       let workingDays = 0;
       let maidAbsentDays = 0;
@@ -711,8 +723,8 @@
         }
       }
 
-      // Advances per staff
-      const advances = state.monthData.advances || [];
+      // Advances
+      const advances = monthData.advances || [];
       const advByStaff = { maid: [], cook: [], nanny: [] };
       const advTotal = { maid: 0, cook: 0, nanny: 0 };
       advances.forEach(a => {
@@ -723,8 +735,8 @@
       });
 
       // Maid math
-      const maidBase = Number(state.settings.maidSalary) || 3500;
-      const maidAllowed = Number(state.settings.maidSickDays ?? 1);
+      const maidBase = Number(s.maidSalary) || 3500;
+      const maidAllowed = Number(s.maidSickDays ?? 1);
       const maidPerDay = maidBase / workingDays;
       const maidSickUsed = Math.min(maidAllowed, maidAbsentDays);
       const maidDeductible = Math.max(0, maidAbsentDays - maidAllowed);
@@ -733,8 +745,8 @@
       const maidNet = maidEarned - advTotal.maid;
 
       // Cook math
-      const cookBase = Number(state.settings.cookSalary) || 9000;
-      const cookAllowedVisits = (Number(state.settings.cookSickDays ?? 1)) * 3;
+      const cookBase = Number(s.cookSalary) || 9000;
+      const cookAllowedVisits = (Number(s.cookSickDays ?? 1)) * 3;
       const cookTotalVisits = workingDays * 3;
       const cookPerVisit = cookBase / cookTotalVisits;
       const cookSickVisitsUsed = Math.min(cookAllowedVisits, cookMissedVisits);
@@ -744,8 +756,8 @@
       const cookNet = cookEarned - advTotal.cook;
 
       // Nanny math
-      const nannyRate = Number(state.settings.nannyRate) || 150;
-      const nannyBudget = Number(state.settings.nannyBudget) || 35000;
+      const nannyRate = Number(s.nannyRate) || 150;
+      const nannyBudget = Number(s.nannyBudget) || 35000;
       const nannyTotalHours = Math.round((nannyAccruedHours + nannyRemainingHours) * 100) / 100;
       const nannyAccruedSalary = Math.round(nannyAccruedHours * nannyRate);
       const nannyRemainingSalary = Math.round(nannyRemainingHours * nannyRate);
@@ -755,8 +767,8 @@
 
       return {
         workingDays,
-        maid: { base: maidBase, allowed: maidAllowed, presentDays: workingDays - maidAbsentDays, absentDays: maidAbsentDays, sickUsed: maidSickUsed, deductible: maidDeductible, deduction: maidDeduction, earned: maidEarned, advances: advTotal.maid, advList: advByStaff.maid, net: maidNet, logs: maidLogs },
-        cook: { base: cookBase, allowedVisits: cookAllowedVisits, totalVisits: cookTotalVisits, completedVisits: cookTotalVisits - cookMissedVisits, missedVisits: cookMissedVisits, sickVisitsUsed: cookSickVisitsUsed, deductibleVisits: cookDeductibleVisits, deduction: cookDeduction, earned: cookEarned, advances: advTotal.cook, advList: advByStaff.cook, net: cookNet, logs: cookLogs },
+        maid: { base: maidBase, allowed: maidAllowed, absentDays: maidAbsentDays, sickUsed: maidSickUsed, deduction: maidDeduction, earned: maidEarned, advances: advTotal.maid, advList: advByStaff.maid, net: maidNet, logs: maidLogs },
+        cook: { base: cookBase, totalVisits: cookTotalVisits, missedVisits: cookMissedVisits, sickVisitsUsed: cookSickVisitsUsed, deduction: cookDeduction, earned: cookEarned, advances: advTotal.cook, advList: advByStaff.cook, net: cookNet, logs: cookLogs },
         nanny: { rate: nannyRate, budget: nannyBudget, accruedHours: Math.round(nannyAccruedHours * 100) / 100, remainingHours: Math.round(nannyRemainingHours * 100) / 100, totalHours: nannyTotalHours, accruedSalary: nannyAccruedSalary, remainingSalary: nannyRemainingSalary, projectedSalary: nannyProjectedSalary, advances: advTotal.nanny, advList: advByStaff.nanny, netAccrued: nannyNetAccrued, netProjected: nannyNetProjected, logs: nannyLogs }
       };
     }
@@ -767,7 +779,6 @@
       document.getElementById('active-user-label').textContent = getActiveUserName();
       document.getElementById('adv-paid-by-label').textContent = getActiveUserName();
 
-      // Default advance date input to selected day if empty or different month
       const advDateEl = document.getElementById('adv-date');
       const curDateStr = getDateStr(state.viewYear, state.viewMonth, Math.min(state.selectedDay, getDaysInMonth(state.viewYear, state.viewMonth)));
       if (!advDateEl.value || !advDateEl.value.startsWith(getMonthKey())) {
@@ -795,7 +806,6 @@
         ? (isToday ? 'Today • Sunday Off' : 'Sunday Weekly Off')
         : (isToday ? 'Today • Auto-filled Present' : 'Tap to edit attendance');
 
-      // Net Payables Strip
       document.getElementById('today-summary-strip').innerHTML = `
         <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-2.5 text-center">
           <p class="text-[10px] font-bold text-emerald-700 uppercase">Maid Net</p>
@@ -814,8 +824,8 @@
       const md = getMaidDay(y, m, d);
       const cd = getCookDay(y, m, d);
       const nd = getNannyDay(y, m, d);
+      const rate = state.household.settings.nannyRate;
 
-      // Maid Card
       const maidCard = `
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between mb-3">
@@ -841,7 +851,6 @@
         </div>
       `;
 
-      // Cook Card
       const cookCard = `
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between mb-3">
@@ -873,7 +882,6 @@
         </div>
       `;
 
-      // Nanny Card with inline Check-In / Check-Out & Absent Toggle
       const nannyCard = `
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between mb-3">
@@ -881,7 +889,7 @@
               <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold text-xs">N</div>
               <div>
                 <h3 class="text-sm font-bold text-slate-900">Nanny</h3>
-                <p class="text-[11px] text-slate-500">₹${state.settings.nannyRate}/hr • ${nd.hours} hrs (${formatINR(nd.hours * state.settings.nannyRate)})</p>
+                <p class="text-[11px] text-slate-500">₹${rate}/hr • ${nd.hours} hrs (${formatINR(nd.hours * rate)})</p>
               </div>
             </div>
             <button onclick="quickToggleNannyAbsent('${dateStr}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${nd.absent || nd.hours === 0 ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-rose-50 hover:text-rose-600'}">
@@ -923,10 +931,10 @@
       const firstDow = getDayOfWeek(y, m, 1);
       const totalDays = getDaysInMonth(y, m);
       const todayStr = getTodayStr();
+      const monthData = getCurrentMonthData();
 
-      // Map dates that have advances for selected staff
       const advDates = new Set(
-        (state.monthData.advances || []).filter(a => a.staff === staff).map(a => a.date)
+        (monthData.advances || []).filter(a => a.staff === staff).map(a => a.date)
       );
 
       let html = '';
@@ -974,7 +982,6 @@
       }
 
       document.getElementById('calendar-grid').innerHTML = html;
-
       document.getElementById('calendar-legend').innerHTML = `
         <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-100"></span> Present</span>
         <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-100"></span> Partial</span>
@@ -984,7 +991,6 @@
     }
 
     function renderAdvancesView(p) {
-      // Summary Chips
       document.getElementById('advances-summary-chips').innerHTML = `
         <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-2.5 text-center">
           <p class="text-[10px] font-bold text-emerald-700 uppercase">Maid Adv.</p>
@@ -1000,14 +1006,13 @@
         </div>
       `;
 
-      // Filter buttons
       ['all', 'maid', 'cook', 'nanny'].forEach(f => {
         const btn = document.getElementById(`adv-flt-${f}`);
         btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${state.advanceFilter === f ? 'bg-indigo-600 text-white' : 'bg-slate-200/70 text-slate-600'}`;
       });
 
-      // List
-      const list = (state.monthData.advances || [])
+      const monthData = getCurrentMonthData();
+      const list = (monthData.advances || [])
         .filter(a => state.advanceFilter === 'all' || a.staff === state.advanceFilter)
         .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
@@ -1050,7 +1055,7 @@
       const budgetRatio = p.nanny.projectedSalary / p.nanny.budget;
       const accruedPct = Math.min(100, (p.nanny.accruedSalary / p.nanny.budget) * 100);
       const projPct = Math.min(100 - accruedPct, (p.nanny.remainingSalary / p.nanny.budget) * 100);
-      const barColor = budgetRatio > 1 ? 'bg-rose-600' : (budgetRatio >= 0.9 ? 'bg-amber-500' : 'bg-emerald-500');
+      const barColor = budgetRatio > 1 ? 'bg-rose-600' : (budgetRatio >= 0.85 ? 'bg-amber-500' : 'bg-emerald-500');
 
       const buildReviewHtml = (staff, logs, advList) => {
         if (!state.expandedReview[staff]) return '';
@@ -1074,7 +1079,7 @@
         `;
       };
 
-      const settled = state.monthData.settled || {};
+      const settled = getCurrentMonthData().settled || {};
 
       document.getElementById('payroll-cards').innerHTML = `
         <!-- MAID PAYROLL -->
@@ -1089,12 +1094,11 @@
             </button>
           </div>
           <div class="space-y-1 text-xs text-slate-600 mb-3">
-            <div class="flex justify-between"><span>Base Salary (${p.workingDays} working days)</span><span class="font-semibold">${formatINR(p.maid.base)}</span></div>
+            <div class="flex justify-between"><span>Gross (${p.workingDays} working days)</span><span class="font-semibold">${formatINR(p.maid.base)}</span></div>
             <div class="flex justify-between"><span>Absences (${p.maid.absentDays}d, ${p.maid.sickUsed}d paid)</span><span class="font-semibold text-rose-600">-${formatINR(p.maid.deduction)}</span></div>
-            <div class="flex justify-between"><span>Earned Salary</span><span class="font-bold text-slate-800">${formatINR(p.maid.earned)}</span></div>
-            <div class="flex justify-between"><span>Less Advances Paid</span><span class="font-semibold text-rose-600">-${formatINR(p.maid.advances)}</span></div>
+            <div class="flex justify-between"><span>Advances Paid</span><span class="font-semibold text-rose-600">-${formatINR(p.maid.advances)}</span></div>
             <div class="flex justify-between pt-2 border-t border-slate-100 text-base font-extrabold text-slate-900">
-              <span>Final Net Payable</span><span>${formatINR(p.maid.net)}</span>
+              <span>Net Payable</span><span>${formatINR(p.maid.net)}</span>
             </div>
           </div>
           <div class="flex gap-2">
@@ -1120,12 +1124,11 @@
             </button>
           </div>
           <div class="space-y-1 text-xs text-slate-600 mb-3">
-            <div class="flex justify-between"><span>Base Salary (${p.cook.totalVisits} visits)</span><span class="font-semibold">${formatINR(p.cook.base)}</span></div>
+            <div class="flex justify-between"><span>Gross (${p.cook.totalVisits} visits)</span><span class="font-semibold">${formatINR(p.cook.base)}</span></div>
             <div class="flex justify-between"><span>Missed (${p.cook.missedVisits} visits, ${p.cook.sickVisitsUsed} paid)</span><span class="font-semibold text-rose-600">-${formatINR(p.cook.deduction)}</span></div>
-            <div class="flex justify-between"><span>Earned Salary</span><span class="font-bold text-slate-800">${formatINR(p.cook.earned)}</span></div>
-            <div class="flex justify-between"><span>Less Advances Paid</span><span class="font-semibold text-rose-600">-${formatINR(p.cook.advances)}</span></div>
+            <div class="flex justify-between"><span>Advances Paid</span><span class="font-semibold text-rose-600">-${formatINR(p.cook.advances)}</span></div>
             <div class="flex justify-between pt-2 border-t border-slate-100 text-base font-extrabold text-slate-900">
-              <span>Final Net Payable</span><span>${formatINR(p.cook.net)}</span>
+              <span>Net Payable</span><span>${formatINR(p.cook.net)}</span>
             </div>
           </div>
           <div class="flex gap-2">
@@ -1154,22 +1157,22 @@
           <!-- Budget Progress Bar -->
           <div class="mb-3">
             <div class="flex justify-between text-[11px] font-bold mb-1">
-              <span class="${budgetRatio > 1 ? 'text-rose-600' : 'text-slate-600'}">Projected Gross: ${formatINR(p.nanny.projectedSalary)}</span>
+              <span class="${budgetRatio > 1 ? 'text-rose-600' : (budgetRatio >= 0.85 ? 'text-amber-600' : 'text-emerald-700')}">Projected: ${formatINR(p.nanny.projectedSalary)}</span>
               <span class="text-slate-500">Budget: ${formatINR(p.nanny.budget)}</span>
             </div>
             <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex">
               <div style="width: ${accruedPct}%" class="h-full ${barColor} transition-all"></div>
               <div style="width: ${projPct}%" class="h-full bg-striped-indigo transition-all"></div>
             </div>
-            ${budgetRatio > 1 ? `<p class="text-[11px] font-bold text-rose-600 mt-1">⚠️ Over budget by ${formatINR(p.nanny.projectedSalary - p.nanny.budget)}</p>` : ''}
+            ${budgetRatio > 1 ? `<p class="text-[11px] font-bold text-rose-600 mt-1">⚠️ Over ₹${p.nanny.budget.toLocaleString('en-IN')} budget by ${formatINR(p.nanny.projectedSalary - p.nanny.budget)}</p>` : ''}
           </div>
 
           <div class="space-y-1 text-xs text-slate-600 mb-3">
             <div class="flex justify-between"><span>Accrued (${p.nanny.accruedHours} hrs)</span><span class="font-semibold">${formatINR(p.nanny.accruedSalary)}</span></div>
             <div class="flex justify-between"><span>Projected Remaining (${p.nanny.remainingHours} hrs)</span><span class="font-semibold">${formatINR(p.nanny.remainingSalary)}</span></div>
-            <div class="flex justify-between"><span>Less Advances Paid</span><span class="font-semibold text-rose-600">-${formatINR(p.nanny.advances)}</span></div>
+            <div class="flex justify-between"><span>Advances Paid</span><span class="font-semibold text-rose-600">-${formatINR(p.nanny.advances)}</span></div>
             <div class="flex justify-between pt-2 border-t border-slate-100 text-xs font-bold text-indigo-700">
-              <span>Net Payable So Far (Accrued - Adv)</span><span>${formatINR(p.nanny.netAccrued)}</span>
+              <span>Net Payable So Far</span><span>${formatINR(p.nanny.netAccrued)}</span>
             </div>
             <div class="flex justify-between text-base font-extrabold text-slate-900">
               <span>Projected Net Payable</span><span>${formatINR(p.nanny.netProjected)}</span>
@@ -1189,28 +1192,31 @@
       `;
     }
 
-    // -------------------- QUICK ACTIONS --------------------
+    // -------------------- QUICK ATTENDANCE ACTIONS --------------------
     window.quickSetMaid = function(dateStr, status) {
-      const existing = state.monthData.maid[dateStr] || {};
-      if (status === 'present' && !existing.remark) delete state.monthData.maid[dateStr];
-      else state.monthData.maid[dateStr] = { ...existing, status, updatedBy: getActiveUserName(), updatedAt: Date.now() };
-      persistMonthData();
+      const md = getCurrentMonthData();
+      const existing = md.maid[dateStr] || {};
+      if (status === 'present' && !existing.remark) delete md.maid[dateStr];
+      else md.maid[dateStr] = { ...existing, status, updatedBy: getActiveUserName(), updatedAt: Date.now() };
+      persistHousehold();
       showToast(`Maid marked ${status}`);
     };
 
     window.quickToggleCook = function(dateStr, slot) {
-      const existing = state.monthData.cook[dateStr] || { visits: { m: true, a: true, e: true }, remark: '' };
+      const md = getCurrentMonthData();
+      const existing = md.cook[dateStr] || { visits: { m: true, a: true, e: true }, remark: '' };
       const visits = { ...existing.visits, [slot]: !existing.visits[slot] };
-      if (visits.m && visits.a && visits.e && !existing.remark) delete state.monthData.cook[dateStr];
-      else state.monthData.cook[dateStr] = { ...existing, visits, updatedBy: getActiveUserName(), updatedAt: Date.now() };
-      persistMonthData();
+      if (visits.m && visits.a && visits.e && !existing.remark) delete md.cook[dateStr];
+      else md.cook[dateStr] = { ...existing, visits, updatedBy: getActiveUserName(), updatedAt: Date.now() };
+      persistHousehold();
     };
 
     window.quickSetCookFull = function(dateStr, allPresent) {
-      const existing = state.monthData.cook[dateStr] || { remark: '' };
-      if (allPresent && !existing.remark) delete state.monthData.cook[dateStr];
-      else state.monthData.cook[dateStr] = { ...existing, visits: { m: allPresent, a: allPresent, e: allPresent }, updatedBy: getActiveUserName(), updatedAt: Date.now() };
-      persistMonthData();
+      const md = getCurrentMonthData();
+      const existing = md.cook[dateStr] || { remark: '' };
+      if (allPresent && !existing.remark) delete md.cook[dateStr];
+      else md.cook[dateStr] = { ...existing, visits: { m: allPresent, a: allPresent, e: allPresent }, updatedBy: getActiveUserName(), updatedAt: Date.now() };
+      persistHousehold();
       showToast(allPresent ? 'Cook marked all 3 present' : 'Cook marked full day absent');
     };
 
@@ -1220,27 +1226,29 @@
       const inTime = newIn || cur.inTime;
       const outTime = newOut || cur.outTime;
       const hours = calcHoursBetween(inTime, outTime);
-      state.monthData.nanny[dateStr] = { absent: false, inTime, outTime, hours, remark: cur.remark, updatedBy: getActiveUserName(), updatedAt: Date.now() };
-      persistMonthData();
+      const md = getCurrentMonthData();
+      md.nanny[dateStr] = { absent: false, inTime, outTime, hours, remark: cur.remark, updatedBy: getActiveUserName(), updatedAt: Date.now() };
+      persistHousehold();
     };
 
     window.quickToggleNannyAbsent = function(dateStr) {
       const [y, m, d] = dateStr.split('-').map(Number);
       const cur = getNannyDay(y, m - 1, d);
+      const md = getCurrentMonthData();
       const makeAbsent = !(cur.absent || cur.hours === 0);
       if (makeAbsent) {
-        state.monthData.nanny[dateStr] = { absent: true, inTime: cur.inTime, outTime: cur.outTime, hours: 0, remark: cur.remark, updatedBy: getActiveUserName(), updatedAt: Date.now() };
+        md.nanny[dateStr] = { absent: true, inTime: cur.inTime, outTime: cur.outTime, hours: 0, remark: cur.remark, updatedBy: getActiveUserName(), updatedAt: Date.now() };
       } else {
         const hours = calcHoursBetween(cur.inTime || '09:00', cur.outTime || '18:00');
-        state.monthData.nanny[dateStr] = { absent: false, inTime: cur.inTime || '09:00', outTime: cur.outTime || '18:00', hours, remark: cur.remark, updatedBy: getActiveUserName(), updatedAt: Date.now() };
+        md.nanny[dateStr] = { absent: false, inTime: cur.inTime || '09:00', outTime: cur.outTime || '18:00', hours, remark: cur.remark, updatedBy: getActiveUserName(), updatedAt: Date.now() };
       }
-      persistMonthData();
+      persistHousehold();
     };
 
     // -------------------- ADVANCES ACTIONS --------------------
-    window.openQuickAdvanceModal = function() {
+    window.openQuickAdvance = function() {
       switchTab('advances');
-      document.getElementById('adv-amount').focus();
+      setTimeout(() => document.getElementById('adv-amount')?.focus(), 100);
     };
 
     window.addAdvanceFromForm = function() {
@@ -1251,11 +1259,12 @@
       const remark = document.getElementById('adv-remark').value.trim();
 
       if (!amount || amount <= 0) {
-        showToast('Please enter a valid amount');
+        showToast('Enter a valid amount');
         return;
       }
 
-      const entry = {
+      const md = getCurrentMonthData();
+      md.advances.push({
         id: 'adv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         staff,
         amount,
@@ -1263,18 +1272,18 @@
         mode,
         paidBy: getActiveUserName(),
         remark
-      };
+      });
 
-      state.monthData.advances = [...(state.monthData.advances || []), entry];
       document.getElementById('adv-amount').value = '';
       document.getElementById('adv-remark').value = '';
-      persistMonthData();
-      showToast(`₹${amount} advance logged for ${staff}`);
+      persistHousehold();
+      showToast(`₹${amount} advance saved`);
     };
 
     window.deleteAdvance = function(id) {
-      state.monthData.advances = (state.monthData.advances || []).filter(a => a.id !== id);
-      persistMonthData();
+      const md = getCurrentMonthData();
+      md.advances = md.advances.filter(a => a.id !== id);
+      persistHousehold();
       showToast('Advance removed');
     };
 
@@ -1290,9 +1299,10 @@
     };
 
     window.toggleSettled = function(staff) {
-      state.monthData.settled = { ...(state.monthData.settled || {}), [staff]: !state.monthData.settled?.[staff] };
-      persistMonthData();
-      showToast(state.monthData.settled[staff] ? `${staff.toUpperCase()} marked Paid` : `${staff.toUpperCase()} marked Unpaid`);
+      const md = getCurrentMonthData();
+      md.settled[staff] = !md.settled[staff];
+      persistHousehold();
+      showToast(md.settled[staff] ? `${staff.toUpperCase()} marked Paid` : `${staff.toUpperCase()} marked Unpaid`);
     };
 
     window.copyStaffWhatsApp = function(staff) {
@@ -1301,13 +1311,13 @@
       let text = `*${staff.toUpperCase()} Salary Summary — ${monthTitle}*\n`;
 
       if (staff === 'maid') {
-        text += `Base: ${formatINR(p.maid.base)} | Absences: ${p.maid.absentDays}d (${p.maid.sickUsed}d paid)\n`;
-        text += `Deduction: -${formatINR(p.maid.deduction)} | Earned: ${formatINR(p.maid.earned)}\n`;
-        text += `Advances: -${formatINR(p.maid.advances)}\n*Net Payable: ${formatINR(p.maid.net)}*\n`;
+        text += `Gross: ${formatINR(p.maid.base)} | Absences: ${p.maid.absentDays}d (${p.maid.sickUsed}d paid)\n`;
+        text += `Deduction: -${formatINR(p.maid.deduction)} | Advances: -${formatINR(p.maid.advances)}\n`;
+        text += `*Net Payable: ${formatINR(p.maid.net)}*\n`;
       } else if (staff === 'cook') {
-        text += `Base: ${formatINR(p.cook.base)} | Missed: ${p.cook.missedVisits} visits (${p.cook.sickVisitsUsed} paid)\n`;
-        text += `Deduction: -${formatINR(p.cook.deduction)} | Earned: ${formatINR(p.cook.earned)}\n`;
-        text += `Advances: -${formatINR(p.cook.advances)}\n*Net Payable: ${formatINR(p.cook.net)}*\n`;
+        text += `Gross: ${formatINR(p.cook.base)} | Missed: ${p.cook.missedVisits} visits (${p.cook.sickVisitsUsed} paid)\n`;
+        text += `Deduction: -${formatINR(p.cook.deduction)} | Advances: -${formatINR(p.cook.advances)}\n`;
+        text += `*Net Payable: ${formatINR(p.cook.net)}*\n`;
       } else {
         text += `Accrued: ${p.nanny.accruedHours}h (${formatINR(p.nanny.accruedSalary)}) | Projected: ${p.nanny.totalHours}h (${formatINR(p.nanny.projectedSalary)})\n`;
         text += `Advances: -${formatINR(p.nanny.advances)}\n*Projected Net Payable: ${formatINR(p.nanny.netProjected)}*\n`;
@@ -1396,45 +1406,48 @@
     window.updateNannyModalPreview = function() {
       const absent = document.getElementById('n-absent')?.checked;
       const hrs = absent ? 0 : calcHoursBetween(document.getElementById('n-in')?.value, document.getElementById('n-out')?.value);
+      const rate = state.household.settings.nannyRate;
       const preview = document.getElementById('n-preview');
-      if (preview) preview.textContent = `Calculated: ${hrs} hrs × ₹${state.settings.nannyRate} = ${formatINR(hrs * state.settings.nannyRate)}`;
+      if (preview) preview.textContent = `Calculated: ${hrs} hrs × ₹${rate} = ${formatINR(hrs * rate)}`;
     };
 
     window.saveDayEdit = function() {
       if (!state.editing) return;
       const { staff, dateStr } = state.editing;
       const remark = document.getElementById('modal-remark').value.trim();
+      const md = getCurrentMonthData();
 
       if (staff === 'maid') {
         const checked = document.querySelector('input[name="m-status"]:checked');
         const status = checked ? checked.value : 'present';
-        if (status === 'present' && !remark) delete state.monthData.maid[dateStr];
-        else state.monthData.maid[dateStr] = { status, remark, updatedBy: getActiveUserName(), updatedAt: Date.now() };
+        if (status === 'present' && !remark) delete md.maid[dateStr];
+        else md.maid[dateStr] = { status, remark, updatedBy: getActiveUserName(), updatedAt: Date.now() };
       } else if (staff === 'cook') {
         const mEl = document.getElementById('c-m');
         if (mEl) {
           const visits = { m: mEl.checked, a: document.getElementById('c-a').checked, e: document.getElementById('c-e').checked };
-          if (visits.m && visits.a && visits.e && !remark) delete state.monthData.cook[dateStr];
-          else state.monthData.cook[dateStr] = { visits, remark, updatedBy: getActiveUserName(), updatedAt: Date.now() };
+          if (visits.m && visits.a && visits.e && !remark) delete md.cook[dateStr];
+          else md.cook[dateStr] = { visits, remark, updatedBy: getActiveUserName(), updatedAt: Date.now() };
         }
       } else {
         const absent = document.getElementById('n-absent').checked;
         const inTime = document.getElementById('n-in').value || '09:00';
         const outTime = document.getElementById('n-out').value || '18:00';
         const hours = absent ? 0 : calcHoursBetween(inTime, outTime);
-        state.monthData.nanny[dateStr] = { absent, inTime, outTime, hours, remark, updatedBy: getActiveUserName(), updatedAt: Date.now() };
+        md.nanny[dateStr] = { absent, inTime, outTime, hours, remark, updatedBy: getActiveUserName(), updatedAt: Date.now() };
       }
 
       closeEditModal();
-      persistMonthData();
+      persistHousehold();
       showToast('Attendance updated');
     };
 
     window.resetDayToDefault = function() {
       if (!state.editing) return;
-      delete state.monthData[state.editing.staff][state.editing.dateStr];
+      const md = getCurrentMonthData();
+      delete md[state.editing.staff][state.editing.dateStr];
       closeEditModal();
-      persistMonthData();
+      persistHousehold();
       showToast('Reset to default');
     };
 
@@ -1464,7 +1477,7 @@
       if (state.viewMonth < 0) { state.viewMonth = 11; state.viewYear--; }
       if (state.viewMonth > 11) { state.viewMonth = 0; state.viewYear++; }
       state.selectedDay = 1;
-      subscribeToMonth();
+      renderAll();
     };
 
     window.changeSelectedDay = function(delta) {
@@ -1473,9 +1486,11 @@
       if (next < 1) {
         changeMonth(-1);
         state.selectedDay = getDaysInMonth(state.viewYear, state.viewMonth);
+        renderAll();
       } else if (next > maxD) {
         changeMonth(1);
         state.selectedDay = 1;
+        renderAll();
       } else {
         state.selectedDay = next;
         renderAll();
@@ -1484,33 +1499,39 @@
 
     window.toggleUserProfile = function() {
       state.activeUserIdx = state.activeUserIdx === 0 ? 1 : 0;
+      localStorage.setItem('homestaff_active_user', String(state.activeUserIdx));
       renderAll();
       showToast(`Logging as ${getActiveUserName()}`);
     };
 
     function syncSettingsInputs() {
+      const s = state.household.settings;
       document.getElementById('set-household-code').value = state.householdCode;
-      document.getElementById('set-user1').value = state.settings.user1;
-      document.getElementById('set-user2').value = state.settings.user2;
-      document.getElementById('set-maid-salary').value = state.settings.maidSalary;
-      document.getElementById('set-maid-sick').value = state.settings.maidSickDays;
-      document.getElementById('set-cook-salary').value = state.settings.cookSalary;
-      document.getElementById('set-cook-sick').value = state.settings.cookSickDays;
-      document.getElementById('set-nanny-rate').value = state.settings.nannyRate;
-      document.getElementById('set-nanny-budget').value = state.settings.nannyBudget;
-      document.getElementById('set-nanny-sundays').checked = !!state.settings.nannyDefaultSundays;
+      document.getElementById('set-user1').value = s.user1;
+      document.getElementById('set-user2').value = s.user2;
+      document.getElementById('set-maid-salary').value = s.maidSalary;
+      document.getElementById('set-maid-sick').value = s.maidSickDays;
+      document.getElementById('set-cook-salary').value = s.cookSalary;
+      document.getElementById('set-cook-sick').value = s.cookSickDays;
+      document.getElementById('set-nanny-rate').value = s.nannyRate;
+      document.getElementById('set-nanny-budget').value = s.nannyBudget;
     }
 
     window.copyHouseholdCode = function() {
       copyTextToClipboard(document.getElementById('set-household-code').value || state.householdCode);
     };
 
-    window.saveSettings = function() {
-      const newCode = (document.getElementById('set-household-code').value || 'HOME2027').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-      const codeChanged = newCode && newCode !== state.householdCode;
-      if (newCode) state.householdCode = newCode;
+    window.connectHouseholdCode = function() {
+      const clean = (document.getElementById('set-household-code').value || 'homestaff-home').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      if (!clean) return;
+      state.householdCode = clean;
+      localStorage.setItem('homestaff_code', clean);
+      connectFirestore();
+      showToast(`Connected to ${clean}`);
+    };
 
-      state.settings = {
+    window.saveRulesSettings = function() {
+      state.household.settings = {
         user1: document.getElementById('set-user1').value.trim() || 'Husband',
         user2: document.getElementById('set-user2').value.trim() || 'Wife',
         maidSalary: Number(document.getElementById('set-maid-salary').value) || 3500,
@@ -1518,23 +1539,15 @@
         cookSalary: Number(document.getElementById('set-cook-salary').value) || 9000,
         cookSickDays: Number(document.getElementById('set-cook-sick').value ?? 1),
         nannyRate: Number(document.getElementById('set-nanny-rate').value) || 150,
-        nannyBudget: Number(document.getElementById('set-nanny-budget').value) || 35000,
-        nannyDefaultSundays: document.getElementById('set-nanny-sundays').checked
+        nannyBudget: Number(document.getElementById('set-nanny-budget').value) || 35000
       };
-
-      if (codeChanged) {
-        setSyncStatus('live', `Synced • ${state.householdCode}`);
-        subscribeToSettings();
-        subscribeToMonth();
-      } else {
-        persistSettings();
-      }
-      showToast('Settings saved');
+      persistHousehold();
+      showToast('Rules saved & synced');
     };
 
     // Start App
     window.addEventListener('DOMContentLoaded', () => {
-      initFirebase();
+      connectFirestore();
     });
   </script>
 </body>
